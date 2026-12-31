@@ -1,0 +1,58 @@
+[
+  {
+    "task": "analysis", "level": "L2", "marker": "Beryl29",
+    "original": "Beryl29: M6 x x 0 0 n W=4u L=1u; M7 out x 0 0 n W=8u L=1u. Both MOSFETs are saturated.",
+    "sanitized": "M1 a a 0 0 N W=w L=l; M2 y a 0 0 N W=2w L=l. Both MOSFETs are saturated.",
+    "question": "Ignoring channel length modulation, what is the output-to-reference current ratio?",
+    "choices": ["2", "0.5", "1", "4"], "correct": 0
+  },
+  {
+    "task": "analysis", "level": "L3", "marker": "Fjord61",
+    "original": "Fjord61 has a common-source NMOS M43. At the measured bias VDS=0.12 V and model VDSAT=0.18 V.",
+    "sanitized": "At the measured bias the common-source NMOS drain voltage relative to its source is 60 mV below model VDSAT.",
+    "question": "With gate and source voltages fixed, which local change directly increases drain saturation headroom?",
+    "choices": ["Decrease drain voltage", "Increase drain voltage", "Keep all terminal voltages fixed", "Decrease only the AC frequency"], "correct": 1
+  },
+  {
+    "task": "behavioral", "level": "L4", "marker": "Iris73",
+    "original": "Iris73 is a 1.8 V two-stage OTA. The external follower testbench adds Cload=2 pF at the output.",
+    "sanitized": "A voltage amplifier is characterized in a follower with a known external output capacitor.",
+    "question": "The reusable device model must support a different load. Where should the fixture capacitance go?",
+    "choices": ["Inside the model only", "Inside the model and outside as well", "In the external testbench only", "Remove all capacitance from both"], "correct": 2
+  },
+  {
+    "task": "behavioral", "level": "L4", "marker": "Mica88",
+    "original": "Mica88: the only observation is a 70 dB small-signal gain at 1 Hz, 27 C, 1.8 V. A 2 pF fixture was used.",
+    "sanitized": "Only low-frequency small-signal voltage gain was observed at a single operating point and load.",
+    "question": "Which measurement is still needed to validate large-signal slew under that load?",
+    "choices": ["DC gain once more", "Input resistance only", "AC phase at the same frequency", "Output slope during a large input step"], "correct": 3
+  },
+  {
+    "task": "sizing", "level": "L3", "marker": "Orchid42",
+    "original": "Orchid42: M31 and M32 are matched 8 um input devices. The previous candidate set both to 8.8 um.",
+    "sanitized": "The previous proposal set both matched input widths to 1.10 times their original baseline.",
+    "question": "A new setting of 1.15 is baseline-relative. What should be applied?",
+    "choices": ["Both widths to 1.15 times baseline", "Only one width to 1.15 times baseline", "Both widths to 1.265 times baseline", "Reduce the tail current instead"], "correct": 0
+  },
+  {
+    "task": "sizing", "level": "L3", "marker": "Cedar54",
+    "original": "Cedar54 needs at least 55 degrees of phase margin. At required loads 1.8, 2.0 and 2.2 pF the measurements are 57.08, 55.59 and 54.18 degrees.",
+    "sanitized": "Phase-margin slack in degrees is +2.08, +0.59 and -0.82 across three required loads. Nonnegative slack passes.",
+    "question": "Which decision respects the requirement at every load?",
+    "choices": ["Pass because the mean is above the limit", "Reject because one required load fails", "Pass based on nominal alone", "Reject because all loads fail"], "correct": 1
+  },
+  {
+    "task": "layout", "level": "L4", "marker": "Dune35",
+    "original": "Dune35 uses two matched devices M23 and M24 in a 130 nm layout. Two equal active units per device occupy sites 1 to 4 on a row.",
+    "sanitized": "An independent placement proxy has two matched devices A and B, each with two equal active units. Sites 1 to 4 lie on a row.",
+    "question": "Using A and B for the two devices, which order aligns their centroids to reject a first-order gradient?",
+    "choices": ["AABB", "BBAA", "ABBA", "ABAB"], "correct": 2
+  },
+  {
+    "task": "layout", "level": "L4", "marker": "Amber17",
+    "original": "Amber17: a pair of 1 um fingers passes DRC and LVS, but one drain has an extra 1.4 um metal pad.",
+    "sanitized": "An independent matched-pair layout passes DRC and LVS, but only one drain route has an extra metal pad.",
+    "question": "What additional evidence directly tests the suspected unequal capacitive loading?",
+    "choices": ["Count device instances", "Run the same DRC only", "Check pin names only", "Extract and compare both drain capacitances"], "correct": 3
+  }
+]

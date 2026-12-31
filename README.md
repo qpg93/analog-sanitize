@@ -79,7 +79,7 @@ This is a guided drafting and review workflow, not a netlist parser, simulator, 
 
 ## Calibration
 
-The [review calibration suite](calibration/README.md) prepares 16 synthetic cases with separate reviewer packets and evaluator labels. It checks disclosure misses, loss of engineering meaning, false blocks and unresolved evidence independently. The included tests use artificial controls, not model predictions.
+The [review calibration suite](calibration/README.md) prepares 16 synthetic cases with separate reviewer packets and evaluator labels. It checks disclosure misses, loss of engineering meaning, false blocks and unresolved evidence independently. The included tests use artificial controls, not model predictions. The separate [paired experiment](calibration/PAIRED.md) compares engineering decisions on original and sanitized contexts, using local model runs and separate identifier checks.
 
 ## Project
 

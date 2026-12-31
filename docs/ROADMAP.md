@@ -71,7 +71,7 @@ These are planning milestones, not release announcements. A checked box means th
 
 ## v0.10 · Cross-model benchmark
 
-- [ ] Prepare isolated original and sanitized tasks, score paired engineering utility and disclosure outcomes separately, and compare repeat runs across model IDs.
+- [x] [Prepare isolated original and sanitized tasks](../calibration/PAIRED.md), score paired engineering utility and disclosure outcomes separately, and compare repeat runs across model IDs.
 - [ ] Collect independent model responses from authorized deployments and publish reviewed aggregates.
 
 **Acceptance:** detect mismatched tasks, missing trials and inconsistent provenance. Artificial controls test the evaluator only.
