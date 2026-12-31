@@ -1,0 +1,5 @@
+{
+  "input_width": {"role": "matched input width", "targets": ["M31.W", "M32.W"], "baseline": 8, "unit": "um", "min": 0.80, "max": 1.40, "step": 0.05},
+  "tail_current": {"role": "tail bias", "targets": ["Itail.DC"], "baseline": 40, "unit": "uA", "min": 0.80, "max": 1.20, "step": 0.05},
+  "compensation": {"role": "compensation capacitance", "targets": ["Cstab.C"], "baseline": 1.2, "unit": "pF", "min": 0.70, "max": 1.50, "step": 0.05}
+}

@@ -1,0 +1,5 @@
+{
+  "baseline": {"input_width": 1.00, "tail_current": 1.00, "compensation": 1.00},
+  "round_1": {"input_width": 1.10, "tail_current": 0.95, "compensation": 1.05},
+  "round_2": {"input_width": 1.15, "tail_current": 0.90, "compensation": 1.15}
+}

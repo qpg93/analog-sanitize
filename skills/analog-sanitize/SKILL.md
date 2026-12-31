@@ -23,7 +23,7 @@ Read the [field policy and decision rules](references/disclosure.md). Build a lo
 
 ## 3. Build the brief
 
-Read just the applicable task guide:
+For a source netlist, first [trace circuit semantics](references/circuit-semantics.md) locally. Then read just the applicable task guide:
 
 | Task | Preserve | Guide |
 |---|---|---|

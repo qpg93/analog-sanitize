@@ -7,6 +7,11 @@ runs/
 *.terms
 *.cdl
 *.sp
+# Only these reviewed, synthetic decks belong in the repository.
+!/examples/two-stage-ota/source/circuit.sp
+!/examples/two-stage-ota/source/testbench.sp
+!/examples/two-stage-ota/levels/L1.sp
+!/examples/two-stage-ota/levels/L2.sp
 *.spi
 *.spice
 *.scs

@@ -4,6 +4,18 @@ A portable Agent Skill for preparing analog IC design tasks for an external revi
 
 For example, an outside designer can reason about **input-pair width, tail current and compensation** without seeing the real device names, absolute sizes or process. The owner maps proposed changes back to the original design and verifies them locally. See the [synthetic sizing input](examples/sizing/input.md) and [resulting brief](examples/sizing/brief.md).
 
+## From a netlist to a task
+
+The [two-stage OTA walkthrough](examples/two-stage-ota/) starts with seven MOS devices, two subcircuits and a local ngspice fixture. Compare one adjustment across the boundary:
+
+| Owner only | L3 handoff |
+|---|---|
+| Both input widths start at 8 µm | Scale the matched pair together by 0.80–1.40 |
+| Target phase margin 55°, observed 53.82° | Phase margin is 1.18° short |
+| Map round two to 9.2 µm per device | Propose 1.15 times the original width |
+
+[Source](examples/two-stage-ota/source/circuit.sp) → [L1](examples/two-stage-ota/levels/L1.sp) · [L2](examples/two-stage-ota/levels/L2.sp) · [L3](examples/two-stage-ota/levels/L3.md) · [L4](examples/two-stage-ota/levels/L4.md). Run `python3 tools/replay_ota.py` to replay two recorded rounds locally without a simulator. The numerical comparison checks the teaching fixture, not a production process.
+
 ## Try it
 
 1. Copy the entire [`skills/analog-sanitize/`](skills/analog-sanitize/) folder into a skills location supported by your agent. Keep its references and scripts together. The core workflow requires no simulator or Python packages.

@@ -8,14 +8,14 @@ These are planning milestones, not release announcements. A checked box means th
 
 - [x] Publish an English-only repository with a license, contributor instructions, root test discovery and portable Skill checks.
 - [x] [Enforce field-level disclosure limits](../skills/analog-sanitize/references/disclosure.md) under L1–L4. Explicit exclusions override levels; unknown fields and incompatible tasks must not silently relax the policy.
-- [ ] Show one synthetic transistor-level two-stage OTA from source and fixture through L1, L2, L3 and L4. Include analysis, behavioral, sizing and layout tasks, with reviewer material separate from handoffs.
+- [x] Show one [synthetic transistor-level two-stage OTA](../examples/two-stage-ota/) from source and fixture through L1, L2, L3 and L4. Include analysis, behavioral, sizing and layout tasks, with reviewer material separate from handoffs.
 
 **Acceptance:** a user can compare all four outputs for one source, identify what changed and why, and distinguish an illustrative fragment or independent proxy from a verified substitute. A missing Skill reference and a known prohibited value must fail regression checks.
 
 ## v0.2 · Make sizing proposals transferable
 
-- [ ] Define engineering roles, baseline-relative controls, grids, matching groups, fixed variables, objective priorities and evidence provenance.
-- [ ] Demonstrate two rounds of proposals, private mapping, local evaluation and reviewed feedback. Handle illegal settings, failed or missing corners and non-dominated options.
+- [x] Define [engineering roles](../skills/analog-sanitize/references/sizing.md), baseline-relative controls, grids, matching groups, fixed variables, objective priorities and evidence provenance.
+- [x] [Demonstrate two rounds](../tools/replay_ota.py) of proposals, private mapping, local evaluation and reviewed feedback. Handle illegal settings, failed or missing corners and non-dominated options.
 
 **Acceptance:** replay two rounds from the same baseline without compounding changes or breaking matching. Reject off-grid proposals. Never certify feasibility from estimated data, a single operating point or an unrelated proxy.
 

@@ -20,6 +20,13 @@ Separate hard constraints from competing objectives and state the operating enve
 
 Request changes, expected physical effects, competing risks and discriminating local checks. For a blind evaluation omit any diagnosis or proposed move that the solver must infer.
 
+## Round-trip protocol
+
+1. Freeze the baseline and the approved roles. For each control keep a private unit, target group, baseline value, min/max and step. Share only permitted scale information. Reject conflicting targets. Record the total evaluation budget.
+2. Ask for a complete setting per round, expected physics, a competing effect and a local check. Example: after a width scale of 1.10, a second proposal of 1.15 means 1.15 times the **original** width. It is not another 15% increase.
+3. Validate the update, run only authorized tests and compute signed margins from unrounded results. Report missing evidence rather than ranking failed runs. Compare only feasible options under the same conditions. A point dominates another if it is no worse on every objective and better on at least one. Keep alternatives when power and area trade off; label any area proxy.
+4. Recheck new observations against all earlier disclosures. Share only approved feedback, not the local binding or simulator output. Stop at the agreed budget or if the next useful observation cannot be shared. Keep a failed or inconclusive search distinct from a proof of infeasibility.
+
 ## Keep verification internal
 
 Check each proposal against allowed controls and ranges before applying it to a private working copy. Enforce matching, legal grids, finger counts and bias dependencies. Reject impossible combinations rather than silently clipping them. Only an authorized local run on the original design and agreed tests can establish feasibility. Recheck all required conditions before accepting changes. Share only reviewed, budgeted feedback, never raw logs. A macro model fitted at one point does not preserve sizing sensitivities.
