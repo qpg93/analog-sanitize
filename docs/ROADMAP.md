@@ -56,9 +56,9 @@ These are planning milestones, not release announcements. A checked box means th
 
 ## v0.8 · Physical layout proxy
 
-- [ ] Extend the grid exercise to a routed transistor-level proxy with unit fingers, matching, dummies, diffusion and isolation checks.
-- [ ] Exercise independent geometry, connectivity and parasitic checks, including broken layouts.
-- [ ] Validate a public PDK example with approved DRC, LVS and extraction decks.
+- [x] [Extend the grid exercise](../examples/layout/physical/pair.tcl) to a routed transistor-level proxy with unit fingers, matching, dummies, diffusion and isolation checks.
+- [x] [Exercise independent geometry](../tools/physical_pair.py), connectivity and parasitic checks, including broken layouts.
+- [x] [Validate a public PDK example](../examples/layout/physical/README.md) with versioned SG13G2 open DRC, LVS and capacitive extraction decks. No foundry approval or sign-off is implied.
 
 **Acceptance:** distinguish teaching-rule checks from foundry verification. Record the kit and deck versions before claiming a physical verification result.
 
