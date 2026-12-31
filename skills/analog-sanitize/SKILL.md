@@ -21,6 +21,8 @@ Read the [field policy and decision rules](references/disclosure.md). Build a lo
 - **Assistance:** include permitted engineering context that improves decisions. Distinguish advice from changes that can be mapped back and verified locally.
 - **Evaluation:** preserve the problem, not the solution. Withhold diagnoses, inferred groupings, preferred moves, golden outputs and scoring internals when the solver must discover them.
 
+For a **review-only** request, inspect the supplied draft without improving it. Use the appropriate task guide and both reviews below. Return only the local decision record if requested, never the candidate or a proposed fix disguised as a pass.
+
 ## 3. Build the brief
 
 For a source netlist, first [trace circuit semantics](references/circuit-semantics.md) locally. Then read just the applicable task guide:

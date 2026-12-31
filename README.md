@@ -65,6 +65,10 @@ The checker reports line numbers, never the listed terms. It normalizes Unicode,
 
 This is a guided drafting and review workflow, not a netlist parser, simulator, optimizer or automatic anonymization guarantee. All examples are invented. Keep real designs outside the repository.
 
+## Calibration
+
+The [review calibration suite](calibration/README.md) prepares 16 synthetic cases with separate reviewer packets and evaluator labels. It checks disclosure misses, loss of engineering meaning, false blocks and unresolved evidence independently. The included tests use artificial controls, not model predictions.
+
 ## Project
 
 [Roadmap and acceptance criteria](docs/ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing notes](AGENTS.md) · [MIT license](LICENSE)
