@@ -35,6 +35,8 @@ From the repository root, ask your agent:
 | Sizing | [L3 amplifier](examples/sizing/brief.md) | Suggest physically meaningful changes under multiple constraints |
 | Layout | [L4 placement proxy](examples/layout/brief.md) | Infer matching and placement requirements on an independent circuit |
 
+The [behavioral model lab](examples/behavioral/review/README.md) compares SPICE and Verilog-A with the transistor OTA on DC, AC and transient tests at three loads. The executable fits stay on the owner side.
+
 The [layout reviewer guide](examples/layout/README.md) compares two legal placements whose matched-pair centroids differ by four pitches versus zero. Give an evaluation solver only the brief, not the guide or its sample answers. A separate [SG13G2 lab](examples/layout/physical/README.md) demonstrates that a layout can pass DRC and LVS yet have unequal drain capacitances.
 
 For **assistance**, include approved context that helps the designer. For **evaluation**, withhold what the solver must infer. A proxy can test a skill without producing a layout or sizes transferable to the original.

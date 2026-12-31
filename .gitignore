@@ -12,6 +12,10 @@ runs/
 !/examples/two-stage-ota/source/testbench.sp
 !/examples/two-stage-ota/levels/L1.sp
 !/examples/two-stage-ota/levels/L2.sp
+*.va
+*.osdi
+!/examples/behavioral/review/port.sp
+!/examples/behavioral/review/port.va
 *.spi
 *.spice
 !/examples/layout/physical/reference.spice

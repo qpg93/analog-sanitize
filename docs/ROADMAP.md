@@ -64,8 +64,8 @@ These are planning milestones, not release announcements. A checked box means th
 
 ## v0.9 · Behavioral models
 
-- [ ] Provide corresponding SPICE and Verilog-A representations with an explicit electrical domain.
-- [ ] Compare DC, AC and transient response against the source at training and held-out conditions. Report errors against predeclared tolerances.
+- [x] [Provide corresponding SPICE and Verilog-A representations](../examples/behavioral/review/README.md) with an explicit electrical domain.
+- [x] [Compare DC, AC and transient response](../tools/compare_behavior.py) against the source at training and held-out conditions. Report errors against predeclared tolerances.
 
 **Acceptance:** keep fixture loading external. A missing response, failed comparison or unavailable backend is not a pass.
 

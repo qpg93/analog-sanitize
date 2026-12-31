@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **v0.9:** Add corresponding SPICE and Verilog-A port models and measure peak DC, AC and transient errors against the transistor example at fit and held-out conditions.
 - **v0.8:** Verify a six-finger physical proxy with Magic and Netgen on the IHP SG13G2 Open PDK. Distinguish narrow metal, a gate short and asymmetric capacitive loading.
 - **v0.7:** Stress the OTA under multiple loads and invented process, rail and temperature perturbations. Compare complete corner sets, operating-point clues, local sensitivities and seeded trials.
 - **v0.6:** Reject stale handoff reviews and OTA evidence. Bind exact draft bytes and declared history to review records. Replay and CSV checks share limits and explicit positive domains.

@@ -1,0 +1,12 @@
+`include "disciplines.vams"
+// Local, small-excursion approximation. No external load or supply-current model.
+module portfit(p, n, y, top, ref);
+    inout p, n, y, top, ref;
+    electrical p, n, y, top, ref, z;
+    analog begin
+        I(z, ref) <+ 1m*(V(z, ref) - 165*(V(p, n) - 0.005941));
+        I(z, ref) <+ 233p*ddt(V(z, ref) + 4.6*V(y, ref));
+        I(y, ref) <+ 7.8u*(V(y, ref) - 0.5*V(top, ref) + 0.005941) - 147u*V(z, ref);
+        I(y, ref) <+ 1.2p*ddt(V(y, ref) + 0.2*V(z, ref));
+    end
+endmodule
