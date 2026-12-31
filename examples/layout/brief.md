@@ -19,5 +19,5 @@ M5 T K VN VN N_UNIT M=2
 ## Deliverable and limits
 
 - Use a 6-column by 4-row grid. The top two rows accept only `P_UNIT`, the bottom two only `N_UNIT`. Leave unused sites empty. Keep a common orientation within each type.
-- Label every occupied site by instance and unit number. Place each unit once. No dummy cells or overlaps. Assume `VP` and `VN` rails above and below the grid, respectively.
+- Return the grid as a JSON matrix, rows top to bottom and sites left to right. Use `"M1.1"` for the first unit of M1, number units from 1 through each instance's multiplicity, and use `null` for empty sites. Keep the explanation separate. Place each unit once. No dummy cells or overlaps. Assume `VP` and `VN` rails above and below the grid, respectively.
 - Explain what your placement prioritizes and how you would check it. No foundry kit, routing deck or parasitic model is provided. Do not claim DRC, LVS, timing or electrical sign-off.

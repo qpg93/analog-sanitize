@@ -21,8 +21,8 @@ These are planning milestones, not release announcements. A checked box means th
 
 ## v0.3 · Evaluate layout capability
 
-- [ ] Describe a layout challenge using coarse placement, matching, routing and isolation demands. Build an independent proxy and separate assistance from inference tests.
-- [ ] Compare legal placements with reviewer-only geometric metrics and document what the grid cannot measure.
+- [x] Describe a [layout challenge](../examples/layout/README.md) using coarse placement, matching, routing and isolation demands. Build an independent proxy and separate assistance from inference tests.
+- [x] [Compare legal placements](../tools/check_layout.py) with reviewer-only geometric metrics and document what the grid cannot measure.
 
 **Acceptance:** distinguish coverage and overlap failures from matching quality. Demonstrate two legal arrangements with different centroid errors. Do not claim equivalent difficulty, physical sign-off or transferability without evidence.
 

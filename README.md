@@ -35,6 +35,8 @@ From the repository root, ask your agent:
 | Sizing | [L3 amplifier](examples/sizing/brief.md) | Suggest physically meaningful changes under multiple constraints |
 | Layout | [L4 placement proxy](examples/layout/brief.md) | Infer matching and placement requirements on an independent circuit |
 
+The [layout reviewer guide](examples/layout/README.md) compares two legal placements whose matched-pair centroids differ by four pitches versus zero. Give an evaluation solver only the brief, not the guide or its sample answers.
+
 For **assistance**, include approved context that helps the designer. For **evaluation**, withhold what the solver must infer. A proxy can test a skill without producing a layout or sizes transferable to the original.
 
 The [disclosure policy](skills/analog-sanitize/references/disclosure.md) limits what may come from the original: **L1** removes identity, **L2** also removes process and absolute parameter details, **L3** retains selected structural relationships, and **L4** retains approved semantics without the original graph. L1 and L2 still reveal topology. A full synthetic netlist at L4 is an independent exercise, not a renamed private circuit.

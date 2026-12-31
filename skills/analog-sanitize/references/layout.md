@@ -12,6 +12,12 @@ Select a few coarse demands: unit-count bands, ratio groups, symmetry axes, orie
 
 For **assistance**, state known matching, shielding and symmetry constraints if allowed. For **evaluation**, decide if inferring constraints is being tested. If so, provide the proxy connectivity and specs but withhold inferred groups, preferred arrangements and golden layout. Do not disguise a solution as a comment or filename.
 
+## Keep an owner-side challenge profile
+
+For each demand record the coarse original challenge, independently chosen proxy rule, evidence of success and omitted effects. For example, test first-order gradient rejection using a new ratio group; compare unit-weighted centroids and relative edge exposure. Keep pin access, sensitive-net shielding and well isolation separate. A grid without wires or layers can ask for routing reasoning, not measure parasitics. Do not conflate missing evidence with a zero error.
+
+Check hard legality before analog quality. Compare multiple legal placements with different matching properties and include an invalid control. For a blind test keep inferred pairs, scores and reference arrangements out of the solver's context. Never equate matching quality with one prescribed permutation.
+
 ## Match the claims to the evidence
 
 - For abstract placement, check unit coverage, overlaps, allowed sites, orientation, group geometry and pin accessibility. Mark unmodeled routing or process effects explicitly.

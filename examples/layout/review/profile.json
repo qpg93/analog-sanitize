@@ -1,0 +1,19 @@
+{
+  "challenge": {
+    "placement": "paired unit devices, one orientation per type",
+    "matching": "two equal-ratio groups, first-order gradient sensitivity",
+    "routing": "explain unequal loading and access risks; not physically routed",
+    "isolation": "separate type bands only; no well or guard-ring model",
+    "transfer": "independent synthetic placement exercise only"
+  },
+  "columns": 6,
+  "rows": ["P", "P", "N", "N"],
+  "devices": {
+    "M1": {"type": "N", "units": 4},
+    "M2": {"type": "N", "units": 4},
+    "M3": {"type": "P", "units": 4},
+    "M4": {"type": "P", "units": 4},
+    "M5": {"type": "N", "units": 2}
+  },
+  "pairs": [["M1", "M2"], ["M3", "M4"]]
+}

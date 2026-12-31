@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Separate solver and reviewer materials for the placement task. Check grid legality independently of centroid distance and edge exposure.
 - Add a synthetic two-stage OTA with a transistor-level fixture, four disclosure views, four tasks and a two-round sizing replay. The optional ngspice check compares original and renamed measurements.
 - Add deny-by-default field plans, separate privacy and utility reviews, local JSON checks and synthetic sizing records.
 - Check known engineering quantities across common SI and SPICE spellings, including Unicode formatting controls.
