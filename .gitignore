@@ -14,6 +14,7 @@ runs/
 !/examples/two-stage-ota/levels/L2.sp
 *.spi
 *.spice
+!/examples/layout/physical/reference.spice
 *.scs
 *.lib
 *.gds

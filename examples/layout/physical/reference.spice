@@ -1,0 +1,9 @@
+* Independent reference for the six-finger teaching layout
+.subckt pair DA DB GA GB S BULK
+XA1 DA GA S BULK sg13_lv_nmos w=1u l=0.3u
+XA2 DA GA S BULK sg13_lv_nmos w=1u l=0.3u
+XB1 DB GB S BULK sg13_lv_nmos w=1u l=0.3u
+XB2 DB GB S BULK sg13_lv_nmos w=1u l=0.3u
+XDL S BULK BULK BULK sg13_lv_nmos w=1u l=0.3u
+XDR S BULK BULK BULK sg13_lv_nmos w=1u l=0.3u
+.ends pair
