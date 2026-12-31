@@ -1,10 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:analog-sanitize:policy-1",
   "title": "Local disclosure plan (also check cross-field limits with validate_policy.py)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["task", "purpose", "level", "fields"],
+  "required": ["format", "task", "purpose", "level", "fields"],
   "properties": {
+    "format": {"const": "policy-1"},
     "task": {"enum": ["analysis", "behavioral", "sizing", "layout"]},
     "purpose": {"enum": ["assistance", "evaluation"]},
     "level": {"enum": ["L1", "L2", "L3", "L4"]},

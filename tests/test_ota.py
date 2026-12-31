@@ -40,6 +40,16 @@ class OtaTests(unittest.TestCase):
         schema = json.loads((ROOT / 'schemas/sizing-controls.schema.json').read_text())
         jsonschema.validate(self.controls, schema)
 
+    def test_control_contract_and_duplicate_keys(self):
+        for change in ({'role': ''}, {'step': 0}, {'unit': None}, {'max': 0.95}, {'targets': []},
+                       {'unknown': 1}, {'min': True}, {'baseline': float('inf')}):
+            modified = dict(self.controls, input_width=dict(self.controls['input_width'], **change))
+            with self.assertRaises(ValueError):
+                ota.bind(modified, self.proposals['baseline'])
+        with patch.object(ota, 'load', return_value='{"x": 1, "x": 2}'):
+            with self.assertRaises(ValueError):
+                ota.record('review/proposals.json')
+
     def test_bad_settings_are_not_clipped(self):
         base = self.proposals['baseline']
         for proposal in [{}, dict(base, extra=1), dict(base, tail_current=True),

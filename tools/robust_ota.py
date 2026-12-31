@@ -135,11 +135,14 @@ def main():
     if not 0 <= args.samples <= 200:
         parser.error('choose 0 to 200 exploratory draws per point')
     draws = variation(args.seed, args.samples)
-    controls = json.loads(ota.load('review/controls.json'))
-    proposals = json.loads(ota.load('review/proposals.json'))
-    proposals.update(json.loads(ota.load('review/load-probes.json')))
     cases = LOADS if args.envelope == 'loads' else CORNERS
     try:
+        controls = ota.record('review/controls.json')
+        proposals = ota.record('review/proposals.json')
+        probes = ota.record('review/load-probes.json')
+        if set(proposals) != set(ota.ROUNDS) or proposals.keys() & probes.keys():
+            raise ValueError('ambiguous proposal inventory')
+        proposals.update(probes)
         rows = {key: evaluate(ota.bind(controls, proposal), cases, draws)
                 for key, proposal in proposals.items()}
         slopes = sensitivity(controls, proposals['round_2'])

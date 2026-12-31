@@ -85,7 +85,7 @@ These are planning milestones, not release announcements. A checked box means th
 
 ## v0.12 · Policy stabilization
 
-- [ ] Freeze and test versioned public contracts, document migration and expose reproducible release checks.
+- [x] [Freeze and test versioned public contracts and document migration](CONTRACTS.md). [Check a clean snapshot and deterministic Skill ZIP](../tools/release_check.py) without publishing.
 
 **Acceptance:** invalid or incompatible records are rejected. The installed Skill remains standalone; optional lab tools stay outside its runtime.
 

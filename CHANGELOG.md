@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **v0.12:** Freeze local formats and validate clean Git snapshots in CI. Build a deterministic, allowlisted Skill ZIP including the MIT notice. **Incompatible change:** unversioned plans, ledgers, bound reviews and limit files require [manual migration](docs/CONTRACTS.md).
 - **v0.11 tooling:** Define an owner-only pilot protocol. Reconcile planned trials, review roles and evidence receipts without publishing private identifiers. No industrial pilot has been completed.
 - **v0.10:** Add a paired, two-seed decision benchmark with opt-in local model execution, provenance checks and separate identifier and utility counts. Reject empty generations. Report 64 completed synthetic responses from two local models, including low accuracy and choice bias.
 - **v0.9:** Add corresponding SPICE and Verilog-A port models and measure peak DC, AC and transient errors against the transistor example at fit and held-out conditions.

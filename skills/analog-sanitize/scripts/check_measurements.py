@@ -23,8 +23,9 @@ def text(value):
 
 
 def check_contract(spec):
-    if not isinstance(spec, dict) or spec.keys() != {'conditions', 'metrics'}:
-        raise ValueError('expected a condition list and metric definitions')
+    if (not isinstance(spec, dict) or spec.keys() != {'format', 'conditions', 'metrics'}
+            or spec['format'] != 'measurements-1'):
+        raise ValueError('expected a versioned condition list and metric definitions')
     conditions, metrics = spec['conditions'], spec['metrics']
     if not isinstance(conditions, list) or not conditions or not all(map(text, conditions)):
         raise ValueError('invalid conditions')

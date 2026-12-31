@@ -52,7 +52,8 @@ def field_set(names):
 
 def policy_problems(policy):
     """Return only fixed reason codes, never input fields or values."""
-    required = {'task', 'purpose', 'level', 'fields'}
+    require(policy.get('format') == 'policy-1')
+    required = {'format', 'task', 'purpose', 'level', 'fields'}
     require(required <= policy.keys() <= required | {'exclude', 'requires'})
     require(policy['level'] in ('L1', 'L2', 'L3', 'L4'))
     require(policy['purpose'] in ('assistance', 'evaluation') and policy['task'] in TASKS)
@@ -102,7 +103,8 @@ def review_status(review):
 
 def history_problems(context):
     """Check declared combinations, not natural-language content or past recipients."""
-    require(context.keys() == {'recipient', 'prior', 'proposed', 'protected'})
+    require(context.get('format') == 'history-1')
+    require(context.keys() == {'format', 'recipient', 'prior', 'proposed', 'protected'})
     require(isinstance(context['recipient'], str) and context['recipient'].strip())
     names = {'observation', 'target', 'margin'}
     facts = {}
@@ -138,7 +140,8 @@ def main():
     mode.add_argument('--review', type=Path, help='bound local decision record')
     mode.add_argument('--fingerprint', action='store_true', help='print the review input ID only')
     args = parser.parse_args()
-    if bool(args.candidate and args.context) != bool(args.review or args.fingerprint) or bool(args.candidate) != bool(args.context):
+    supplied = (bool(args.candidate), bool(args.context), bool(args.review or args.fingerprint))
+    if any(supplied) and not all(supplied):
         parser.error('supply --candidate and --context together with --fingerprint or --review')
     status = 'plan_only'
     try:
@@ -150,6 +153,7 @@ def main():
             binding = fingerprint(plan, args.candidate.read_bytes(), context)
             if args.review:
                 record = read_object(args.review)
+                require(record.pop('format', None) == 'review-1')
                 if record.pop('binding', None) != binding:
                     problems.add('missing_or_stale_review')
                 status = review_status(record)

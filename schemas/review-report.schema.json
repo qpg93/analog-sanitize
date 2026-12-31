@@ -1,11 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:analog-sanitize:review-1",
   "title": "Local-only decision record (validate_policy.py checks consistency)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["privacy", "utility", "release_status"],
+  "required": ["format", "binding", "privacy", "utility", "release_status"],
   "properties": {
-    "binding": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "Required for handoff review; omitted in isolated calibration judgments."},
+    "format": {"const": "review-1"},
+    "binding": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
     "privacy": {"$ref": "#/$defs/review"},
     "utility": {"$ref": "#/$defs/review"},
     "release_status": {"enum": ["blocked", "needs_revision", "human_review"]}

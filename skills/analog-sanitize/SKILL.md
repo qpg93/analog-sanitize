@@ -38,7 +38,7 @@ For existing local measurements, optionally check [definitions, units and condit
 
 ## 4. Review and return
 
-Run two distinct reviews. Use [privacy review](references/privacy-review.md) on the trusted side, including prior disclosures. Apply [utility review](references/utility-review.md) from the recipient's perspective. Keep findings local. A privacy failure blocks the handoff; any other unresolved finding requires revision. Return only a local limitation or question in either case.
+Run two distinct reviews. Use [privacy review](references/privacy-review.md) on the trusted side, including prior disclosures. Apply [utility review](references/utility-review.md) from the recipient's perspective. Keep findings local. If recording a handoff decision, bind both reviews to the same policy, exact brief, recipient and disclosure history using the [local decision procedure](references/disclosure.md). Re-review any changed input. A privacy failure blocks the handoff; any other unresolved finding requires revision. Return only a local limitation or question in either case.
 
 After both pass, return one self-contained **candidate brief for human review**, in the user's language unless specified otherwise:
 

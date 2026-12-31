@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:analog-sanitize:history-1",
+  "title": "Private recipient history (check cumulative disclosure separately)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "recipient", "prior", "proposed", "protected"],
+  "properties": {
+    "format": {"const": "history-1"},
+    "recipient": {"type": "string", "pattern": "\\S"},
+    "prior": {"$ref": "#/$defs/facts"},
+    "proposed": {"$ref": "#/$defs/facts"},
+    "protected": {"$ref": "#/$defs/facts"}
+  },
+  "$defs": {
+    "facts": {
+      "type": "object",
+      "propertyNames": {"pattern": "\\S"},
+      "additionalProperties": {
+        "type": "array", "minItems": 1, "uniqueItems": true,
+        "items": {"enum": ["observation", "target", "margin"]}
+      }
+    }
+  }
+}

@@ -67,6 +67,12 @@ class MeasurementTests(unittest.TestCase):
         self.run_check(self.rows + self.rows[1:], 2)
         self.run_check(['header'], 2)
 
+    def test_reject_unversioned_and_unknown_contract(self):
+        self.contract.pop('format')
+        self.run_check(self.rows, 2)
+        self.contract['format'] = 'measurements-2'
+        self.run_check(self.rows, 2)
+
     def test_invalid_metric_contract(self):
         metric = self.contract['metrics']['gain_db']
         metric['margin'] = 'percent'

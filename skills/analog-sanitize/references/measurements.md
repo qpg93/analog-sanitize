@@ -6,6 +6,7 @@ Specify all required condition aliases and the exact meaning of each metric in a
 
 ```json
 {
+  "format": "measurements-1",
   "conditions": ["nominal", "hot"],
   "metrics": {
     "phase": {"definition": "Phase margin at the first falling unity crossing under the fixed load", "unit": "deg", "bound": "min", "limit": 55, "margin": "difference"}
@@ -13,7 +14,7 @@ Specify all required condition aliases and the exact meaning of each metric in a
 }
 ```
 
-Provide an exact UTF-8 CSV header and one row per condition and metric. Units must match literally. A failed measurement has an empty value. Use finite decimal or scientific notation; convert scale factors locally before exporting.
+Only `measurements-1` is accepted. For an unversioned contract first recheck units, signs, positive domains and required coverage locally, then add the format label. Never downgrade an unknown format. Provide an exact UTF-8 CSV header and one row per condition and metric. Units must match literally. A failed measurement has an empty value. Use finite decimal or scientific notation; convert scale factors locally before exporting.
 
 ```csv
 condition,metric,unit,status,value

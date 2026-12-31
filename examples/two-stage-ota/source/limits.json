@@ -1,4 +1,5 @@
 {
+  "format": "measurements-1",
   "conditions": ["nominal"],
   "metrics": {
     "gain_db": {

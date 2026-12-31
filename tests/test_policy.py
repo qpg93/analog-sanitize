@@ -33,13 +33,24 @@ class PolicyTests(unittest.TestCase):
                 ledger = json.loads((EXAMPLE / 'context.json').read_text()) if context is None else context
                 text = (EXAMPLE / 'brief.md').read_bytes() if candidate is None else candidate
                 if 'binding' not in report:
-                    report = dict(report, binding=policy_api.fingerprint(plan, text, ledger))
+                    report = dict(report, format='review-1', binding=policy_api.fingerprint(plan, text, ledger))
                 review.write_text(json.dumps(report))
                 (path.parent / 'context').write_text(json.dumps(ledger))
                 (path.parent / 'draft').write_bytes(text)
                 command.extend(['--review', str(review), '--context', str(path.parent / 'context'),
                                 '--candidate', str(path.parent / 'draft')])
             return subprocess.run(command, text=True, capture_output=True, check=False)
+
+    def test_fail_closed_on_format_mismatch(self):
+        old = json.loads((EXAMPLE / 'review.json').read_text())
+        context = json.loads((EXAMPLE / 'context.json').read_text())
+        for doc in (self.policy, old, context):
+            with self.subTest(doc=doc['format']):
+                version = doc.pop('format')
+                self.assertEqual(self.run_check(self.policy, old, context).returncode, 2)
+                doc['format'] = 'new-format'
+                self.assertEqual(self.run_check(self.policy, old, context).returncode, 2)
+                doc['format'] = version
 
     def test_review_is_specific_to_policy_draft_recipient_and_history(self):
         old = json.loads((EXAMPLE / 'review.json').read_text())
@@ -105,6 +116,11 @@ class PolicyTests(unittest.TestCase):
 
     @unittest.skipUnless(jsonschema, 'CI installs jsonschema for schema checks')
     def test_contract_examples(self):
-        for name, file in [('disclosure-policy', 'policy.json'), ('review-report', 'review.json')]:
+        for name, file in [('disclosure-policy', 'policy.json'), ('review-report', 'review.json'),
+                           ('disclosure-history', 'context.json'), ('measurements', '../two-stage-ota/source/limits.json')]:
             schema = json.loads((ROOT / 'schemas' / (name + '.schema.json')).read_text())
-            jsonschema.validate(json.loads((EXAMPLE / file).read_text()), schema)
+            data = json.loads((EXAMPLE / file).read_text())
+            self.assertEqual(schema['$id'], 'urn:analog-sanitize:' + data['format'])
+            jsonschema.validate(data, schema)
+            with self.assertRaises(jsonschema.ValidationError):
+                jsonschema.validate(dict(data, format='unknown'), schema)

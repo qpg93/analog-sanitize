@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:analog-sanitize:measurements-1",
+  "title": "Private limit and coverage contract for one point",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "conditions", "metrics"],
+  "properties": {
+    "format": {"const": "measurements-1"},
+    "conditions": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"$ref": "#/$defs/text"}
+    },
+    "metrics": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/text"},
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "required": ["definition", "unit", "bound", "limit", "margin"],
+        "properties": {
+          "definition": {"$ref": "#/$defs/text"},
+          "unit": {"$ref": "#/$defs/text"},
+          "bound": {"enum": ["min", "max"]},
+          "limit": {"type": "number"},
+          "margin": {"enum": ["difference", "percent"]},
+          "positive": {"type": "boolean"}
+        },
+        "if": {"properties": {"margin": {"const": "percent"}}},
+        "then": {"properties": {"limit": {"exclusiveMinimum": 0}, "unit": {"not": {"enum": ["dB", "deg"]}}}}
+      }
+    }
+  },
+  "$defs": {"text": {"type": "string", "pattern": "^\\S(?:[\\s\\S]*\\S)?$"}}
+}

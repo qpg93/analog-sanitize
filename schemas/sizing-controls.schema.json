@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:analog-sanitize:controls-1",
   "title": "Private semantic scale bindings (never export)",
   "type": "object",
   "minProperties": 1,

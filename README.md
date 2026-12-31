@@ -47,7 +47,7 @@ The [disclosure policy](skills/analog-sanitize/references/disclosure.md) limits 
 
 Declare exactly which original facts may leave the trusted environment. In the [example policy](examples/sizing/policy.json), the input pair is named by role and width is a multiplier; source identifiers, connectivity, supply and process are excluded. Omitted fields are removed. The [privacy review](skills/analog-sanitize/references/privacy-review.md) checks combined disclosures across turns. The [utility review](skills/analog-sanitize/references/utility-review.md) asks whether a recipient can still do the job.
 
-Keep the [review record](examples/sizing/review.json) separate from the recipient's brief. Two passes mean **human review**, not permission to send. A privacy failure blocks the draft. Other unresolved checks require revision. The optional [schemas](schemas/) describe file structure; use the local checker for cross-field conflicts:
+Keep the [review record](examples/sizing/review.json) separate from the recipient's brief. Two passes mean **human review**, not permission to send. A privacy failure blocks the draft. Other unresolved checks require revision. The optional [schemas](schemas/) describe file structure. Older unversioned files require [manual migration](docs/CONTRACTS.md). Use the local checker for cross-field conflicts:
 
 ```sh
 python3 skills/analog-sanitize/scripts/validate_policy.py examples/sizing/policy.json \
@@ -87,6 +87,6 @@ For nonpublic work start with the [owner-only pilot protocol](docs/PILOT.md). It
 
 [Roadmap and acceptance criteria](docs/ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing notes](AGENTS.md) · [MIT license](LICENSE)
 
-Run `python3 -m unittest discover -v` from the root. CI also installs PyYAML and jsonschema for metadata and schema tests. These are development tools, not Skill runtime requirements.
+Run `python3 -m unittest discover -v` from the root. With development-only PyYAML and jsonschema installed, `python3 -m tools.release_check` tests a clean Git snapshot and verifies a deterministic standalone ZIP. See [local formats and packaging](docs/CONTRACTS.md) for the staged and optional file-output modes.
 
 If you redistribute the Skill separately, include the copyright and permission notice.

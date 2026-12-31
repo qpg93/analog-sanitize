@@ -25,9 +25,33 @@ def load(name):
     return (OTA / name).read_text(encoding='utf-8')
 
 
+def record(path):
+    return json.loads(load(path), object_pairs_hook=measurements.unique_object)
+
+
+def validate_controls(controls):
+    """The keyed controls-1 map has no format field; check its exact shape."""
+    if not isinstance(controls, dict) or not controls:
+        raise ValueError('empty controls')
+    for key, spec in controls.items():
+        if (not re.fullmatch('[a-z][a-z0-9_]*', key) or not isinstance(spec, dict)
+                or spec.keys() != {'role', 'targets', 'baseline', 'unit', 'min', 'max', 'step'}):
+            raise ValueError('unknown control or field')
+        if not isinstance(spec['targets'], list) or not spec['targets'] or not all(
+                measurements.text(x) for x in [spec['role'], spec['unit'], *spec['targets']]):
+            raise ValueError('invalid control semantics')
+        for number in ('baseline', 'min', 'max', 'step'):
+            x = spec[number]
+            if type(x) not in (int, float) or not math.isfinite(x) or x <= 0:
+                raise ValueError('invalid positive control parameter')
+        if not spec['min'] <= 1 <= spec['max']:
+            raise ValueError('baseline outside range')
+
+
 def bind(controls, proposal):
     """Bind all targets from the original baseline. Never round an illegal proposal."""
-    if proposal.keys() != controls.keys():
+    validate_controls(controls)
+    if not isinstance(proposal, dict) or proposal.keys() != controls.keys():
         raise ValueError('missing or unexpected control')
     result = {}
     for key, spec in controls.items():
@@ -54,8 +78,9 @@ def margins(point):
     if spec['conditions'] != ['nominal'] or metrics.keys() != METRICS.keys():
         raise ValueError('unexpected OTA contract')
     for key, unit in zip(METRICS, ('dB', 'Hz', 'deg', 'uW')):
-        if metrics[key]['unit'] != unit or (metrics[key]['margin'] == 'percent') != MARGINS[key].endswith('_pct'):
-            raise ValueError('unexpected units or margin convention')
+        if (metrics[key]['unit'] != unit or (metrics[key]['margin'] == 'percent') != MARGINS[key].endswith('_pct')
+                or (unit in ('Hz', 'uW') and not metrics[key].get('positive'))):
+            raise ValueError('unexpected units, domain or margin convention')
     return {MARGINS[k]: float(measurements.signed_margin(metrics[k], Decimal(str(point[k]))))
             for k in METRICS}
 
@@ -107,9 +132,9 @@ def evidence_id(controls, proposal, point, source, condition):
 
 
 def replay(run_simulator=False):
-    controls = json.loads(load('review/controls.json'))
-    proposals = json.loads(load('review/proposals.json'))
-    records = json.loads(load('source/characterization.json'))
+    controls = record('review/controls.json')
+    proposals = record('review/proposals.json')
+    records = record('source/characterization.json')
     if records.get('condition') != 'nominal' or set(proposals) != set(ROUNDS):
         raise ValueError('unexpected condition or round set')
     for name in ROUNDS:
