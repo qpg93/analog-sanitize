@@ -81,6 +81,8 @@ This is a guided drafting and review workflow, not a netlist parser, simulator, 
 
 The [review calibration suite](calibration/README.md) prepares 16 synthetic cases with separate reviewer packets and evaluator labels. It checks disclosure misses, loss of engineering meaning, false blocks and unresolved evidence independently. The included tests use artificial controls, not model predictions. The separate [paired experiment](calibration/PAIRED.md) compares engineering decisions on original and sanitized contexts, using local model runs and separate identifier checks.
 
+For nonpublic work start with the [owner-only pilot protocol](docs/PILOT.md). Its reconciliation tool checks declarations, not the underlying confidential evidence. No industrial validation is claimed.
+
 ## Project
 
 [Roadmap and acceptance criteria](docs/ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing notes](AGENTS.md) · [MIT license](LICENSE)

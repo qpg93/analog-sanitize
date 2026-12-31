@@ -78,8 +78,8 @@ These are planning milestones, not release announcements. A checked box means th
 
 ## v0.11 · Industrial validation
 
-- [ ] Define a local-only pilot protocol, independent review gates and aggregate reporting without private artifacts.
-- [ ] Complete a permissioned pilot on unseen designs with owner-side verification.
+- [x] [Define a local-only pilot protocol](PILOT.md), independent review gates and aggregate reporting without private artifacts.
+- [ ] Complete a permissioned pilot on unseen designs with owner-side verification. Requires a participating owner, independent reviewers and signed evidence outside this repository.
 
 **Acceptance:** a failed gate or missing evidence prevents a readiness claim. Do not publish real designs, secrets, raw reports or private identifiers.
 
