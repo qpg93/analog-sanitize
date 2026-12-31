@@ -1,4 +1,5 @@
 {
+  "binding": "58c7812d4ebb1cf8f2c0282ff91ed66a7882e3bab626662f6415a6a1d1f9d10c",
   "privacy": {"status": "pass", "findings": []},
   "utility": {"status": "pass", "findings": []},
   "release_status": "human_review"

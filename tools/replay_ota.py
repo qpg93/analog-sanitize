@@ -1,6 +1,8 @@
 """Replay the synthetic OTA locally. Only --simulate runs the reviewed example deck."""
 
 import argparse
+import hashlib
+import importlib.util
 import json
 import math
 import re
@@ -12,6 +14,11 @@ OTA = Path(__file__).resolve().parents[1] / 'examples/two-stage-ota'
 METRICS = {'gain_db': 'gain', 'crossover_hz': 'crossover',
            'phase_margin_deg': 'phase_margin', 'power_uw': 'power_uw'}
 ROUNDS = ('baseline', 'round_1', 'round_2')
+MARGINS = dict(zip(METRICS, ('gain_db', 'crossover_pct', 'phase_deg', 'power_pct')))
+_SPEC = importlib.util.spec_from_file_location(
+    'measurements', OTA.parents[1] / 'skills/analog-sanitize/scripts/check_measurements.py')
+measurements = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(measurements)
 
 
 def load(name):
@@ -42,12 +49,15 @@ def margins(point):
         raise ValueError('missing or unknown measurement; cannot score')
     if any(type(x) not in (int, float) or not math.isfinite(x) for x in point.values()):
         raise ValueError('invalid measurement')
-    if point['crossover_hz'] <= 0 or point['power_uw'] <= 0:
-        raise ValueError('invalid frequency or supply power')
-    return {'gain_db': point['gain_db'] - 70,
-            'crossover_pct': (point['crossover_hz'] - 20e6) / 20e6 * 100,
-            'phase_deg': point['phase_margin_deg'] - 55,
-            'power_pct': (260 - point['power_uw']) / 260 * 100}
+    spec = measurements.load_contract(OTA / 'source/limits.json')
+    metrics = spec['metrics']
+    if spec['conditions'] != ['nominal'] or metrics.keys() != METRICS.keys():
+        raise ValueError('unexpected OTA contract')
+    for key, unit in zip(METRICS, ('dB', 'Hz', 'deg', 'uW')):
+        if metrics[key]['unit'] != unit or (metrics[key]['margin'] == 'percent') != MARGINS[key].endswith('_pct'):
+            raise ValueError('unexpected units or margin convention')
+    return {MARGINS[k]: float(measurements.signed_margin(metrics[k], Decimal(str(point[k]))))
+            for k in METRICS}
 
 
 def worst_case(results, required):
@@ -89,6 +99,13 @@ def simulate(bound, renamed):
     return parse_measurements(proc.stdout + '\n' + proc.stderr)
 
 
+def evidence_id(controls, proposal, point, source, condition):
+    """Bind raw results to simulation inputs, not to the limits used to rescore them."""
+    material = [source, condition, load('source/circuit.sp'), load('source/testbench.sp'),
+                controls, proposal, point]
+    return hashlib.sha256(json.dumps(material, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
 def replay(run_simulator=False):
     controls = json.loads(load('review/controls.json'))
     proposals = json.loads(load('review/proposals.json'))
@@ -98,6 +115,9 @@ def replay(run_simulator=False):
     for name in ROUNDS:
         bound = bind(controls, proposals[name])
         point = records[name]
+        expected = evidence_id(controls, proposals[name], point, records['source'], records['condition'])
+        if records.get('evidence', {}).get(name) != expected:
+            raise ValueError(f'{name}: stale or missing simulation evidence; repeat characterization')
         if run_simulator:
             original = simulate(bound, False)
             renamed = simulate(bound, True)

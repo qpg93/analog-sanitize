@@ -1,3 +1,4 @@
+import importlib
 import itertools
 import json
 import subprocess
@@ -13,6 +14,7 @@ except ImportError:
 
 from tests.test_package import ROOT, SKILL
 
+policy_api = importlib.import_module('skills.analog-sanitize.scripts.validate_policy')
 SCRIPT = SKILL / 'scripts/validate_policy.py'
 EXAMPLE = ROOT / 'examples/sizing'
 
@@ -21,16 +23,39 @@ class PolicyTests(unittest.TestCase):
     def setUp(self):
         self.policy = json.loads((EXAMPLE / 'policy.json').read_text())
 
-    def run_check(self, plan, report=None):
+    def run_check(self, plan, report=None, context=None, candidate=None):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'policy.json'
             path.write_text(plan if isinstance(plan, str) else json.dumps(plan))
             command = [sys.executable, '-O', str(SCRIPT), str(path)]
             if report is not None:
                 review = Path(tmp) / 'review.json'
+                ledger = json.loads((EXAMPLE / 'context.json').read_text()) if context is None else context
+                text = (EXAMPLE / 'brief.md').read_bytes() if candidate is None else candidate
+                if 'binding' not in report:
+                    report = dict(report, binding=policy_api.fingerprint(plan, text, ledger))
                 review.write_text(json.dumps(report))
-                command.extend(['--review', str(review)])
+                (path.parent / 'context').write_text(json.dumps(ledger))
+                (path.parent / 'draft').write_bytes(text)
+                command.extend(['--review', str(review), '--context', str(path.parent / 'context'),
+                                '--candidate', str(path.parent / 'draft')])
             return subprocess.run(command, text=True, capture_output=True, check=False)
+
+    def test_review_is_specific_to_policy_draft_recipient_and_history(self):
+        old = json.loads((EXAMPLE / 'review.json').read_text())
+        context = json.loads((EXAMPLE / 'context.json').read_text())
+        for change in [dict(plan=dict(self.policy, purpose='evaluation')),
+                       dict(candidate=b'other'), dict(context=dict(context, recipient='B')),
+                       dict(context=dict(context, prior={'prior_fact': ['target']}))]:
+            args = dict(plan=self.policy, report=old)
+            args.update(change)
+            result = self.run_check(**args)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn('stale_review', result.stdout)
+        context.update(prior={'power': ['observation']}, protected={'power': ['target']})
+        self.assertEqual(policy_api.history_problems(context), {'cumulative_disclosure'})
+        context['prior'] = {'other': ['observation']}
+        self.assertFalse(policy_api.history_problems(context))
 
     def test_ceiling_and_explicit_veto(self):
         self.assertEqual(self.run_check(self.policy).returncode, 0)

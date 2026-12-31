@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **v0.6:** Reject stale handoff reviews and OTA evidence. Bind exact draft bytes and declared history to review records. Replay and CSV checks share limits and explicit positive domains.
 - Check local measurement definitions, units and condition coverage without executing a simulator.
 - Calibrate review decisions with 16 isolated synthetic cases and an offline evaluator. Keep expected labels out of the reviewer packets.
 - Separate solver and reviewer materials for the placement task. Check grid legality independently of centroid distance and edge exposure.

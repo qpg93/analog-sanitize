@@ -48,10 +48,12 @@ Declare exactly which original facts may leave the trusted environment. In the [
 Keep the [review record](examples/sizing/review.json) separate from the recipient's brief. Two passes mean **human review**, not permission to send. A privacy failure blocks the draft. Other unresolved checks require revision. The optional [schemas](schemas/) describe file structure; use the local checker for cross-field conflicts:
 
 ```sh
-python3 skills/analog-sanitize/scripts/validate_policy.py examples/sizing/policy.json --review examples/sizing/review.json
+python3 skills/analog-sanitize/scripts/validate_policy.py examples/sizing/policy.json \
+  --candidate examples/sizing/brief.md --context examples/sizing/context.json \
+  --review examples/sizing/review.json
 ```
 
-This validates declarations, not the actual contents of a candidate. It does not infer the owner's permissions.
+For a new review, replace `--review examples/sizing/review.json` with `--fingerprint` before reviewing the exact inputs. A stale decision is rejected. See the [ledger and binding protocol](skills/analog-sanitize/references/disclosure.md). A fingerprint detects changes; it cannot interpret a brief or authenticate a decision.
 
 ## Optional measurement check
 

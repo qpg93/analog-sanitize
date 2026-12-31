@@ -1,6 +1,8 @@
 import json
 import re
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from tests.test_package import ROOT
@@ -65,6 +67,37 @@ class OtaTests(unittest.TestCase):
             self.assertIsNone(ota.worst_case(dict(failed, nominal=nominal), ['nominal', 'other']))
         cases = {'nominal': nominal, 'other': dict(nominal, phase_margin_deg=50)}
         self.assertEqual(ota.worst_case(cases, list(cases))['phase_deg'], -5)
+
+    def test_evidence_cannot_follow_a_round_name(self):
+        original = ota.load
+        for path in ('review/proposals.json', 'source/testbench.sp', 'source/circuit.sp',
+                     'review/controls.json', 'source/characterization.json'):
+            def mutate(key):
+                text = original(key)
+                if key != path:
+                    return text
+                if path.endswith('.sp'):
+                    return text + '* changed\n'
+                data = json.loads(text)
+                if 'proposals' in path:
+                    data['round_2'] = data['baseline']
+                elif 'controls' in path:
+                    data['input_width']['baseline'] += 1
+                else:
+                    data['round_2']['power_uw'] += 1
+                return json.dumps(data)
+            with self.subTest(path=path), patch.object(ota, 'load', side_effect=mutate):
+                with self.assertRaisesRegex(ValueError, 'stale'):
+                    list(ota.replay())
+
+    def test_rescore_with_tighter_phase_limit(self):
+        spec = json.loads(ota.load('source/limits.json'))
+        point = json.loads(ota.load('source/characterization.json'))['round_2']
+        spec['metrics']['phase_margin_deg']['limit'] = 56
+        with tempfile.TemporaryDirectory() as tmp, patch.object(ota, 'OTA', Path(tmp)):
+            (ota.OTA / 'source').mkdir()
+            (ota.OTA / 'source/limits.json').write_text(json.dumps(spec))
+            self.assertAlmostEqual(ota.margins(point)['phase_deg'], -0.41468)
 
     def test_incomplete_or_failed_output_rejected(self):
         log = 'power_uw = 200\ngain = 70\ncrossover = 2e7\nphase_margin = 60\n'

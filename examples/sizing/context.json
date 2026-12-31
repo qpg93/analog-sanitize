@@ -1,0 +1,12 @@
+{
+  "recipient": "synthetic-designer-A",
+  "prior": {},
+  "proposed": {
+    "gain": ["margin"], "crossover": ["margin"],
+    "phase": ["margin"], "power": ["margin"]
+  },
+  "protected": {
+    "gain": ["target", "observation"], "crossover": ["target", "observation"],
+    "phase": ["target", "observation"], "power": ["target", "observation"]
+  }
+}

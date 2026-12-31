@@ -40,6 +40,55 @@ These are planning milestones, not release announcements. A checked box means th
 
 **Acceptance:** report unsupported formats explicitly. Cross-check parsed results against independent fixture expectations. Never execute supplied decks, fetch models or transmit logs automatically.
 
+## v0.6 · Data integrity and traceability
+
+- [x] [Bind review decisions](../skills/analog-sanitize/references/disclosure.md) to the policy, exact draft, recipient and prior disclosures. Check combinations across turns.
+- [x] [Bind simulation records](../tools/replay_ota.py) to design inputs, controls, fixture and measurements. Use one limit contract for CSV and replay.
+
+**Acceptance:** stale reviews and changed proposals fail closed. A stricter limit changes both scorers. Negative supply consumption cannot silently pass this fixture.
+
+## v0.7 · Robust analog sizing
+
+- [ ] Exercise load variation, synthetic process/supply/temperature corners, semantic operating-point diagnostics and local sensitivity probes.
+- [ ] Summarize seeded variation trials and compare feasible power/area trade-offs. Keep failures in the denominator.
+
+**Acceptance:** reproduce the nominal winner failing at 2.2 pF. Exclude incomplete or infeasible points from the Pareto set. Never interpret a synthetic distribution as foundry yield.
+
+## v0.8 · Physical layout proxy
+
+- [ ] Extend the grid exercise to a routed transistor-level proxy with unit fingers, matching, dummies, diffusion and isolation checks.
+- [ ] Exercise independent geometry, connectivity and parasitic checks, including broken layouts.
+- [ ] Validate a public PDK example with approved DRC, LVS and extraction decks.
+
+**Acceptance:** distinguish teaching-rule checks from foundry verification. Record the kit and deck versions before claiming a physical verification result.
+
+## v0.9 · Behavioral models
+
+- [ ] Provide corresponding SPICE and Verilog-A representations with an explicit electrical domain.
+- [ ] Compare DC, AC and transient response against the source at training and held-out conditions. Report errors against predeclared tolerances.
+
+**Acceptance:** keep fixture loading external. A missing response, failed comparison or unavailable backend is not a pass.
+
+## v0.10 · Cross-model benchmark
+
+- [ ] Prepare isolated original and sanitized tasks, score paired engineering utility and disclosure outcomes separately, and compare repeat runs across model IDs.
+- [ ] Collect independent model responses from authorized deployments and publish reviewed aggregates.
+
+**Acceptance:** detect mismatched tasks, missing trials and inconsistent provenance. Artificial controls test the evaluator only.
+
+## v0.11 · Industrial validation
+
+- [ ] Define a local-only pilot protocol, independent review gates and aggregate reporting without private artifacts.
+- [ ] Complete a permissioned pilot on unseen designs with owner-side verification.
+
+**Acceptance:** a failed gate or missing evidence prevents a readiness claim. Do not publish real designs, secrets, raw reports or private identifiers.
+
+## v0.12 · Policy stabilization
+
+- [ ] Freeze and test versioned public contracts, document migration and expose reproducible release checks.
+
+**Acceptance:** invalid or incompatible records are rejected. The installed Skill remains standalone; optional lab tools stay outside its runtime.
+
 ## v1.0 · Establish repeatability
 
 - [ ] Evaluate unseen designs across circuit families, disclosure levels and multiple models with independent review and repeat runs.

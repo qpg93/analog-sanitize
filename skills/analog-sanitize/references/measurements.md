@@ -2,7 +2,7 @@
 
 Use `python3 scripts/check_measurements.py limits.json readings.csv` from the installed Skill directory only on an authorized host. The script reads text, not decks, PSF or simulator scripts. Export one fixed design point at a time. Never invent missing readings or treat specifications as observations.
 
-Specify all required condition aliases and the exact meaning of each metric in a private JSON file. Use `min` or `max`, a numeric `limit`, and `difference` (same unit) or `percent` (relative to a positive limit). Use differences for dB and degrees. Example:
+Specify all required condition aliases and the exact meaning of each metric in a private JSON file. Use `min` or `max`, a numeric `limit`, and `difference` (same unit) or `percent` (relative to a positive limit). Use differences for dB and degrees. Set `"positive": true` on metrics that must be strictly positive, such as consumed supply power in the OTA example. Leave it unset for signed currents and other signed quantities. Example:
 
 ```json
 {

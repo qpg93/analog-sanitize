@@ -5,6 +5,7 @@
   "additionalProperties": false,
   "required": ["privacy", "utility", "release_status"],
   "properties": {
+    "binding": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "Required for handoff review; omitted in isolated calibration judgments."},
     "privacy": {"$ref": "#/$defs/review"},
     "utility": {"$ref": "#/$defs/review"},
     "release_status": {"enum": ["blocked", "needs_revision", "human_review"]}

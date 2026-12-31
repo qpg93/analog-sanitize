@@ -1,6 +1,11 @@
 {
   "source": "ngspice-44.2, synthetic level-1 MOS, source/testbench.sp",
   "condition": "nominal",
+  "evidence": {
+    "baseline": "14042590add83ba663673a41f808aeb29e51cb8fbb3d753b8d338394a4d8fd16",
+    "round_1": "9e128333d54b6b78792991ba01fb5441c49b5c84ebada66018ab4eb82fdf09e6",
+    "round_2": "73bad7760f96635b4fb7880851b24e758fd677fb6a9d90c50732a83c1e42c4cc"
+  },
   "baseline": {"gain_db": 69.84557, "crossover_hz": 22491150, "phase_margin_deg": 53.82416, "power_uw": 254.3856},
   "round_1": {"gain_db": 70.41734, "crossover_hz": 22022180, "phase_margin_deg": 53.96409, "power_uw": 250.7826},
   "round_2": {"gain_db": 70.78318, "crossover_hz": 20282070, "phase_margin_deg": 55.58532, "power_uw": 247.1808}

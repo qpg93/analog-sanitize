@@ -58,7 +58,8 @@ class MeasurementTests(unittest.TestCase):
         self.assertEqual(float(result['margins'][-1]), -10)
 
     def test_invalid_measurement_table(self):
-        for last in ('nominal,power_uw,W,ok,247.18', 'nominal,power_uw,uW,failed,0',
+        for last in ('nominal,power_uw,uW,ok,-247.18', 'nominal,power_uw,uW,ok,0',
+                     'nominal,power_uw,W,ok,247.18', 'nominal,power_uw,uW,failed,0',
                      'nominal,power_uw,uW,ok,NaN', 'nominal,power_uw,uW,ok,3u',
                      'nominal,current,uA,ok,50', 'other,power_uw,uW,ok,123', 'bad row'):
             with self.subTest(last=last):

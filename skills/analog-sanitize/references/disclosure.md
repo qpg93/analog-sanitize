@@ -62,4 +62,16 @@ Use separate privacy and utility findings. Do not include raw sensitive values. 
 
 A privacy `fail` means `blocked`. Any other non-pass means `needs_revision`. Two passes mean `human_review`, never automatic release. Keep findings empty only for a pass. Repeat both reviews if the draft or relevant history changes.
 
-Optional local command from the Skill folder: `python3 scripts/validate_policy.py policy.json --review review.json`. Without `--review`, check only the plan. Exit 0 means consistent plan or eligible for human review, 1 means a policy conflict or unresolved review, 2 means invalid input. The checker cannot inspect the brief, infer missing permissions or prove safety.
+For a real handoff, bind the decision to its inputs. Keep one private context per recipient. Use stable keys per fact and operating condition across turns. Example ledger:
+
+```text
+{"recipient":"team-A", "prior":{"power":["margin"]}, "proposed":{"power":["observation"]}, "protected":{"power":["target"]}}
+```
+
+This combination is blocked: the prior margin and the proposed observation can reveal the hidden target. Declare all relevant `margin`, `observation` and `target` forms, including those already shared. Do not reset the ledger to pass a check. Use `{}` for empty sections only when known empty. Manually review other relationships and uncertain history.
+
+1. From the Skill directory run `python3 scripts/validate_policy.py policy.json --candidate brief.md --context context.json --fingerprint` on the **complete** candidate. The output is a private change detector, not a signature or approval.
+2. Independently review those inputs. Add the returned ID as `binding` in the local decision record before saving it. Never update an old decision by just replacing its ID. Calibration-only responses above are detached and cannot authorize a handoff.
+3. Run the same command replacing `--fingerprint` with `--review review.json`. Changes to draft bytes, policy, recipient or declared history require fresh review. After actual disclosure carry the released facts into `prior` locally.
+
+Without either mode check only the plan. Exit 0 means consistent inputs, 1 a conflict, stale or unresolved review, 2 invalid input. The checker cannot interpret the draft, infer missing permissions, authenticate a reviewer or prove safety.

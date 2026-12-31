@@ -2,6 +2,7 @@
 """Validate a local disclosure plan and, optionally, a separate review record."""
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -99,21 +100,69 @@ def review_status(review):
     return status
 
 
+def history_problems(context):
+    """Check declared combinations, not natural-language content or past recipients."""
+    require(context.keys() == {'recipient', 'prior', 'proposed', 'protected'})
+    require(isinstance(context['recipient'], str) and context['recipient'].strip())
+    names = {'observation', 'target', 'margin'}
+    facts = {}
+    for section in ('prior', 'proposed', 'protected'):
+        records = context[section]
+        require(isinstance(records, dict))
+        for key, forms in records.items():
+            require(key.strip() and isinstance(forms, list) and forms)
+            require(len(set(forms)) == len(forms) and set(forms) <= names)
+            if section != 'protected':
+                facts.setdefault(key, set()).update(forms)
+    for key, hidden in context['protected'].items():
+        visible = facts.get(key, set())
+        if visible.intersection(hidden) or len(visible) >= 2:
+            return {'cumulative_disclosure'}
+    return set()
+
+
+def fingerprint(plan, candidate, context):
+    require(candidate.strip() and b'\0' not in candidate)
+    candidate.decode('utf-8')
+    material = {'format': 1, 'policy': plan, 'context': context,
+                'candidate': hashlib.sha256(candidate).hexdigest()}
+    return hashlib.sha256(json.dumps(material, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('policy', type=Path)
-    parser.add_argument('--review', type=Path, help='local privacy and utility record')
+    parser.add_argument('--candidate', type=Path, help='exact single-file handoff')
+    parser.add_argument('--context', type=Path, help='private recipient and cumulative disclosure ledger')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--review', type=Path, help='bound local decision record')
+    mode.add_argument('--fingerprint', action='store_true', help='print the review input ID only')
     args = parser.parse_args()
+    if bool(args.candidate and args.context) != bool(args.review or args.fingerprint) or bool(args.candidate) != bool(args.context):
+        parser.error('supply --candidate and --context together with --fingerprint or --review')
+    status = 'plan_only'
     try:
-        problems = policy_problems(read_object(args.policy))
-        status = review_status(read_object(args.review)) if args.review else 'plan_only'
+        plan = read_object(args.policy)
+        problems = policy_problems(plan)
+        if args.candidate:
+            context = read_object(args.context)
+            problems.update(history_problems(context))
+            binding = fingerprint(plan, args.candidate.read_bytes(), context)
+            if args.review:
+                record = read_object(args.review)
+                if record.pop('binding', None) != binding:
+                    problems.add('missing_or_stale_review')
+                status = review_status(record)
     except (OSError, ValueError, TypeError, RecursionError):
         print('Invalid or unreadable local record. Check field names and status consistency.', file=sys.stderr)
         return 2
     if problems:
         print('blocked:', ', '.join(sorted(problems)))
         return 1
-    print(status + ': no content inspection or release approval performed.')
+    if args.fingerprint:
+        print(binding)
+    else:
+        print(status + ': no content inspection or release approval performed.')
     return int(status not in ('plan_only', 'human_review'))
 
 

@@ -7,7 +7,7 @@
     },
     "crossover_hz": {
       "definition": "First falling 0 dB crossing of inferred differential gain",
-      "unit": "Hz", "bound": "min", "limit": 20000000, "margin": "percent"
+      "unit": "Hz", "positive": true, "bound": "min", "limit": 20000000, "margin": "percent"
     },
     "phase_margin_deg": {
       "definition": "180 degrees plus unwrapped phase at the same crossing",
@@ -15,7 +15,7 @@
     },
     "power_uw": {
       "definition": "Total DC rail power including all bias branches",
-      "unit": "uW", "bound": "max", "limit": 260, "margin": "percent"
+      "unit": "uW", "positive": true, "bound": "max", "limit": 260, "margin": "percent"
     }
   }
 }

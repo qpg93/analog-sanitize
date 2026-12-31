@@ -31,9 +31,11 @@ def check_contract(spec):
     if len(set(conditions)) != len(conditions) or not isinstance(metrics, dict) or not metrics:
         raise ValueError('empty or ambiguous coverage')
     for name, metric in metrics.items():
-        if not text(name) or not isinstance(metric, dict) or metric.keys() != {
-                'definition', 'unit', 'bound', 'limit', 'margin'}:
+        fields = {'definition', 'unit', 'bound', 'limit', 'margin'}
+        if not text(name) or not isinstance(metric, dict) or not fields <= metric.keys() <= fields | {'positive'}:
             raise ValueError('invalid metric')
+        if not isinstance(metric.get('positive', False), bool):
+            raise ValueError('invalid domain')
         if not text(metric['unit']) or not text(metric['definition']):
             raise ValueError('missing measurement definition')
         if metric['bound'] not in ('min', 'max') or metric['margin'] not in ('difference', 'percent'):
@@ -45,10 +47,23 @@ def check_contract(spec):
             raise ValueError('use differences for logarithmic/angular or nonpositive limits')
 
 
-def summarize(contract, readings):
+def load_contract(contract):
     spec = json.loads(contract.read_text(encoding='utf-8-sig'), object_pairs_hook=unique_object,
                       parse_int=Decimal, parse_float=Decimal)
     check_contract(spec)
+    return spec
+
+
+def signed_margin(metric, value):
+    if not value.is_finite() or (metric.get('positive') and value <= 0):
+        raise ValueError('measurement outside declared domain')
+    limit = metric['limit']
+    slack = value - limit if metric['bound'] == 'min' else limit - value
+    return slack * 100 / limit if metric['margin'] == 'percent' else slack
+
+
+def summarize(contract, readings):
+    spec = load_contract(contract)
     metrics = spec['metrics']
     seen = set()
     failed = 0
@@ -71,13 +86,7 @@ def summarize(contract, readings):
                 continue
             if status != 'ok' or not raw or not raw.isascii() or '_' in raw:
                 raise ValueError('invalid status or value')
-            value = Decimal(raw)
-            if not value.is_finite():
-                raise ValueError('nonfinite measurement')
-            limit = metric['limit']
-            slack = value - limit if metric['bound'] == 'min' else limit - value
-            if metric['margin'] == 'percent':
-                slack = slack * 100 / limit
+            slack = signed_margin(metric, Decimal(raw))
             worst[name] = min(slack, worst.get(name, slack))
 
     expected = len(metrics) * len(spec['conditions'])
