@@ -38,3 +38,9 @@ python3 skills/analog-sanitize/scripts/check_terms.py --terms /private/terms.txt
 The checker reports line numbers, never the listed terms. It uses Unicode normalization and case-insensitive substring matching within each line. Exit codes: `0` no listed hits, `1` matches, `2` invalid input. It cannot detect structural disclosure or certify a release. Run tests with `python3 -m unittest discover -s tests -v`.
 
 This is a guided drafting and review workflow, not a netlist parser, simulator, optimizer or automatic anonymization guarantee. All examples are invented. Keep real designs outside the repository.
+
+## Project
+
+[Roadmap and acceptance criteria](docs/ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing notes](AGENTS.md) · [MIT license](LICENSE)
+
+If you redistribute the Skill separately, include the copyright and permission notice.

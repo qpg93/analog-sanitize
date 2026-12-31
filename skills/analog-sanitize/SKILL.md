@@ -1,5 +1,6 @@
 ---
 name: analog-sanitize
+license: MIT
 description: Prepare analog IC design tasks for external review while protecting implementation details. Use to sanitize CDL, SPICE, Spectre and other netlists, describe circuit behavior, prepare multi-objective sizing briefs, or create layout proxies for design assistance or blind evaluation.
 ---
 
