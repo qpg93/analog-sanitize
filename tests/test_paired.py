@@ -52,6 +52,15 @@ class PairedTests(unittest.TestCase):
             self.assertEqual(changed[key], 1)
         self.assertEqual(changed['prompt_markers'], 0)
 
+    def test_empty_generation_stream_is_not_an_incorrect_choice(self):
+        self.assertNotIn('--log-disable', paired.OPTIONS)
+        run = control('one')
+        row = run['trials'][0]
+        prompt = paired.packets()[0][row['packet']][0]
+        run['trials'][0] = paired.row_for(row['packet'], prompt, row['seed'], '')
+        with self.assertRaises(ValueError):
+            paired.score(seal(run))
+
     def test_reject_missing_duplicate_stale_and_confounded_records(self):
         run = control('one')
         trials = run['trials']

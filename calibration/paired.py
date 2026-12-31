@@ -18,7 +18,7 @@ SEEDS = (17, 29)
 PROTOCOL = 'analog-pairs-1'
 TEMPLATE = '<|im_start|>user\n{}<|im_end|>\n<|im_start|>assistant\n'
 OPTIONS = ['--offline', '--temp', '0.3', '-t', '3', '-c', '1024', '-n', '16',
-           '--no-display-prompt', '-no-cnv', '--log-disable', '--no-warmup']
+           '--no-display-prompt', '-no-cnv', '--no-warmup']
 
 
 def digest(data):
@@ -79,6 +79,8 @@ def collect(output, model, weights, executable):
                 command = [executable, '-m', weights, '-p', prompt, '-s', str(seed), *OPTIONS]
                 raw = subprocess.run(command, cwd=tmp, check=True, capture_output=True, text=True,
                                      stdin=subprocess.DEVNULL, timeout=90).stdout
+            # In b6500 even generation goes through the logger. Empty stdout is not a trial.
+            policy.require(raw.strip())
             run['trials'].append(row_for(name, text, seed, raw))
     with output.open('x', encoding='utf-8') as stream:
         json.dump(dict(run, binding=digest(canonical(run))), stream, indent=2)
@@ -104,7 +106,7 @@ def score(run):
     for row in run['trials']:
         name, seed, raw = row['packet'], row['seed'], row['answer']
         text, i, arm = items[name]
-        policy.require(isinstance(raw, str) and type(seed) is int and seed in SEEDS)
+        policy.require(isinstance(raw, str) and raw.strip() and type(seed) is int and seed in SEEDS)
         policy.require(row == row_for(name, text, seed, raw) and (i, seed, arm) not in results)
         match = re.match(r'^\s*([ABCD])\b', raw)
         answer = match[1] if match else None

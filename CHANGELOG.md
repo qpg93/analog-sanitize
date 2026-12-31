@@ -3,7 +3,7 @@
 ## Unreleased
 
 - **v0.11 tooling:** Define an owner-only pilot protocol. Reconcile planned trials, review roles and evidence receipts without publishing private identifiers. No industrial pilot has been completed.
-- **v0.10:** Add a paired, two-seed decision benchmark with opt-in local model execution, provenance checks and separate identifier and utility counts.
+- **v0.10:** Add a paired, two-seed decision benchmark with opt-in local model execution, provenance checks and separate identifier and utility counts. Reject empty generations. Report 64 completed synthetic responses from two local models, including low accuracy and choice bias.
 - **v0.9:** Add corresponding SPICE and Verilog-A port models and measure peak DC, AC and transient errors against the transistor example at fit and held-out conditions.
 - **v0.8:** Verify a six-finger physical proxy with Magic and Netgen on the IHP SG13G2 Open PDK. Distinguish narrow metal, a gate short and asymmetric capacitive loading.
 - **v0.7:** Stress the OTA under multiple loads and invented process, rail and temperature perturbations. Compare complete corner sets, operating-point clues, local sensitivities and seeded trials.
