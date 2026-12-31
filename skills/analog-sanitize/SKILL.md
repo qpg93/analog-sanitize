@@ -1,6 +1,6 @@
 ---
 name: analog-sanitize
-description: Prepare a reviewable external task from an analog IC design while protecting implementation details. Use for CDL, SPICE, Spectre and other netlist sanitization (网表脱敏), behavioral descriptions, circuit-aware multi-objective sizing, layout proxies, and separating design assistance from blind evaluation.
+description: Prepare analog IC design tasks for external review while protecting implementation details. Use to sanitize CDL, SPICE, Spectre and other netlists, describe circuit behavior, prepare multi-objective sizing briefs, or create layout proxies for design assistance or blind evaluation.
 ---
 
 # Analog Sanitize

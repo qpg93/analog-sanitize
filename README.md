@@ -10,11 +10,9 @@ For example, an outside designer can reason about **input-pair width, tail curre
 2. Start with the synthetic example below. For real designs, use **only a host and model provider authorized to process the original material**. An external agent that reads the original file has already received it.
 3. Review the candidate locally. Share only the approved brief, never the working directory, private mapping or original conversation.
 
-From this repository root:
+From the repository root, ask your agent:
 
-> Use `analog-sanitize` on `examples/sizing/input.md`. Prepare an L3 sizing brief for design assistance. Keep the physical roles and signed margins. Do not include source names, absolute sizes or target values.
-
-> 用 `analog-sanitize` 把 `examples/sizing/input.md` 整理成 L3 调参求助材料。保留器件作用、可调倍率和性能裕量，不暴露原始名称、尺寸和规格绝对值。
+> Use `analog-sanitize` on `examples/sizing/input.md` to prepare an L3 sizing brief for design assistance. Keep the device roles, allowed scaling ranges and signed performance margins. Omit original identifiers, absolute sizes and target values.
 
 ## Choose the task, purpose and disclosure level
 
