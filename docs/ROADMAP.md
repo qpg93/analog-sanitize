@@ -7,7 +7,7 @@ These are planning milestones, not release announcements. A checked box means th
 ## v0.1 · Define and demonstrate the boundary
 
 - [x] Publish an English-only repository with a license, contributor instructions, root test discovery and portable Skill checks.
-- [ ] Enforce field-level disclosure limits under L1–L4. Explicit exclusions override levels; unknown fields and incompatible tasks must not silently relax the policy.
+- [x] [Enforce field-level disclosure limits](../skills/analog-sanitize/references/disclosure.md) under L1–L4. Explicit exclusions override levels; unknown fields and incompatible tasks must not silently relax the policy.
 - [ ] Show one synthetic transistor-level two-stage OTA from source and fixture through L1, L2, L3 and L4. Include analysis, behavioral, sizing and layout tasks, with reviewer material separate from handoffs.
 
 **Acceptance:** a user can compare all four outputs for one source, identify what changed and why, and distinguish an illustrative fragment or independent proxy from a verified substitute. A missing Skill reference and a known prohibited value must fail regression checks.
@@ -28,14 +28,14 @@ These are planning milestones, not release announcements. A checked box means th
 
 ## v0.4 · Check privacy and usefulness independently
 
-- [ ] Add separate privacy and utility reviews with a local decision record. Check cumulative feedback, not just one message. Only a human may authorize release.
+- [x] Add separate [privacy](../skills/analog-sanitize/references/privacy-review.md) and [utility](../skills/analog-sanitize/references/utility-review.md) reviews with a local decision record. Check cumulative feedback, not just one message. Only a human may authorize release.
 - [ ] Build a synthetic calibration suite with isolated packets, held-back labels, adverse cases and valid controls. Measure missed disclosures, unnecessary blocking and loss of essential semantics separately.
 
 **Acceptance:** a clean but unusable brief and a useful but disclosing brief both require revision. Withheld evidence stays unresolved. A clean control can reach human review. Distinguish evaluator self-tests from actual model runs.
 
 ## v0.5 · Automate bounded checks
 
-- [ ] Improve known-term matching for invisible separators and common engineering notation without echoing sensitive inputs.
+- [x] Improve [known-term matching](../skills/analog-sanitize/scripts/check_terms.py) for invisible separators and common engineering notation without echoing sensitive inputs.
 - [ ] Add an opt-in adapter for local characterization records with explicit measurement definitions, units, failed runs and coverage. Preserve the no-simulator path.
 
 **Acceptance:** report unsupported formats explicitly. Cross-check parsed results against independent fixture expectations. Never execute supplied decks, fetch models or transmit logs automatically.

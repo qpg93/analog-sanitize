@@ -1,0 +1,85 @@
+import itertools
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+try:
+    import jsonschema
+except ImportError:
+    jsonschema = None
+
+from tests.test_package import ROOT, SKILL
+
+SCRIPT = SKILL / 'scripts/validate_policy.py'
+EXAMPLE = ROOT / 'examples/sizing'
+
+
+class PolicyTests(unittest.TestCase):
+    def setUp(self):
+        self.policy = json.loads((EXAMPLE / 'policy.json').read_text())
+
+    def run_check(self, plan, report=None):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'policy.json'
+            path.write_text(plan if isinstance(plan, str) else json.dumps(plan))
+            command = [sys.executable, '-O', str(SCRIPT), str(path)]
+            if report is not None:
+                review = Path(tmp) / 'review.json'
+                review.write_text(json.dumps(report))
+                command.extend(['--review', str(review)])
+            return subprocess.run(command, text=True, capture_output=True, check=False)
+
+    def test_ceiling_and_explicit_veto(self):
+        self.assertEqual(self.run_check(self.policy).returncode, 0)
+        self.policy['level'] = 'L4'
+        result = self.run_check(self.policy)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('level_exceeded', result.stdout)
+        self.policy['level'] = 'L1'
+        self.policy['exclude'].append('controls')
+        result = self.run_check(self.policy)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('explicit_exclusion', result.stdout)
+
+    def test_sizing_requires_semantics_even_without_requires(self):
+        self.policy.pop('requires')
+        del self.policy['fields']['controls']
+        self.assertEqual(self.run_check(self.policy).returncode, 1)
+
+    def test_invalid_plan_rejected_without_echo(self):
+        for bad in ['{"fields":{},"fields":{}}', '[]', dict(self.policy, Secret='value'),
+                    dict(self.policy, fields={'function': 'Secret'}), dict(self.policy, level='L5')]:
+            result = self.run_check(bad)
+            self.assertEqual(result.returncode, 2)
+            self.assertNotIn('Secret', result.stdout + result.stderr)
+
+    def test_decision_table_and_inconsistent_findings(self):
+        for privacy, utility in itertools.product(('pass', 'incomplete', 'fail'), repeat=2):
+            with self.subTest(privacy=privacy, utility=utility):
+                record = {axis: {'status': s, 'findings': [] if s == 'pass' else ['unresolved']}
+                          for axis, s in [('privacy', privacy), ('utility', utility)]}
+                good = privacy == utility == 'pass'
+                status = 'blocked' if privacy == 'fail' else 'needs_revision'
+                record['release_status'] = 'human_review' if good else status
+                self.assertEqual(self.run_check(self.policy, record).returncode, 0 if good else 1)
+                record['release_status'] = 'approved' if good else 'human_review'
+                self.assertEqual(self.run_check(self.policy, record).returncode, 2)
+        record = json.loads((EXAMPLE / 'review.json').read_text())
+        record['privacy']['findings'] = ['leaked']
+        self.assertEqual(self.run_check(self.policy, record).returncode, 2)
+
+    def test_published_example_and_documented_records(self):
+        guide = (SKILL / 'references/disclosure.md').read_text(encoding='utf-8')
+        examples = [json.loads(part.partition('```')[0]) for part in guide.split('```json')[1:]]
+        self.assertEqual(len(examples), 2)
+        self.assertEqual(self.run_check(*examples).returncode, 1)
+        self.assertEqual(self.run_check(self.policy, json.loads((EXAMPLE / 'review.json').read_text())).returncode, 0)
+
+    @unittest.skipUnless(jsonschema, 'CI installs jsonschema for schema checks')
+    def test_contract_examples(self):
+        for name, file in [('disclosure-policy', 'policy.json'), ('review-report', 'review.json')]:
+            schema = json.loads((ROOT / 'schemas' / (name + '.schema.json')).read_text())
+            jsonschema.validate(json.loads((EXAMPLE / file).read_text()), schema)

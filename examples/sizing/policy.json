@@ -1,0 +1,14 @@
+{
+  "task": "sizing",
+  "purpose": "assistance",
+  "level": "L3",
+  "exclude": ["identity", "architecture", "supply", "process", "topology"],
+  "requires": ["function", "controls", "dimensions", "specifications"],
+  "fields": {
+    "function": "generic",
+    "controls": "device_roles",
+    "dimensions": "relative",
+    "specifications": "margin_only",
+    "response": "normalized"
+  }
+}

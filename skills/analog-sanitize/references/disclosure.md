@@ -1,26 +1,65 @@
-# Disclosure and review
+# Disclosure policy
 
-## Select a ceiling for information about the original design
+## Limits on the original design
 
-| Level | What may remain if authorized | What to withhold |
+| Level | Most detail allowed with permission | Never expose |
 |---|---|---|
-| L1 · Identity | Original connectivity, hierarchy and allowed electrical values | Project, customer, author, paths, original identifiers and comments |
-| L2 · Technology | L1 connectivity with generic device classes and symbolic sizes or independent kit bindings | Foundry, process, proprietary models, exact original sizes and biases |
-| L3 · Structure | Approved blocks, selected relationships, device groups and relative controls | Complete original connectivity, exact hierarchy, per-device tables and unique implementation details |
-| L4 · Semantics | Function, interface roles, coarse behavior, approved semantic controls or a broad challenge description | Original graph, block wiring, hierarchy, distinctive architecture and private implementation |
+| L1 · Identity | Connectivity, hierarchy and authorized values | Original identifiers, project metadata, paths, source comments |
+| L2 · Technology | Connectivity, generic devices, symbolic sizes | Also withhold process, original models, precise dimensions and biases |
+| L3 · Structure | Approved blocks, selected relationships, device groups and relative controls | Also withhold full connectivity, exact hierarchy and distinctive implementation |
+| L4 · Semantics | Interface function, coarse behavior, functional knobs or a broad challenge | Also withhold original wiring, architecture and implementation-specific roles |
 
-These are disclosure limits, not a privacy guarantee. L1 and L2 expose topology. L3 may identify an architecture. At L4 an independent public circuit may have its own full topology; it must not encode the original graph. Do not obtain a proxy by permuting nodes, splitting devices or repartitioning the source.
+L1 and L2 reveal topology. Even L3 may reveal the architecture. A public proxy may have its own complete graph only when constructed independently. Permuting nodes, splitting devices and repartitioning a source do not make an independent proxy.
 
 ## Build a local allowlist
 
-1. Name the recipient, intended decision and actually needed evidence. Treat unapproved PDKs, model cards, proprietary rules and testbenches as private at every level.
-2. For each needed fact choose **retain**, **generalize**, **replace independently** or **omit**. Do not assume that normalizing a value makes it safe. A ratio, pole pattern, unique corner or combination of hints can identify a design.
-3. Keep any map to real names, controls and test cases on the trusted side, outside the candidate directory. Use fresh aliases per task and stable references within a task. Keep the output independent of private paths and files.
+Name the recipient, purpose, intended decision, prior releases and necessary evidence. Keep maps to real devices, raw data, PDKs, testbenches and proprietary rules private. Use stable aliases within one task and fresh aliases between unrelated tasks. Separate **original facts** from independently generated replacements.
 
-## Review before handoff
+Use a plan like this on the trusted side (optional UTF-8 JSON):
 
-- Check prose, filenames, comments, continuations, model suffixes, expressions, paths, nested references, embedded results and metadata. Rebuild from permitted facts when a dialect or construct is unclear. Never pass through unknown statements.
-- Compare against the source **as a whole**. Could the recipient reconstruct a withheld feature by combining the text, geometry, measurements, previous feedback or another brief? Coarsen or withhold it if so.
-- Optional, only with permission on a trusted host: run `python3 scripts/check_terms.py --terms /private/terms.txt /candidate/brief.md` from the skill folder. Supply one literal per line. This checks known terms only; do not send the list or checker output. Investigate every hit locally.
-- Check usefulness independently. Does the recipient have enough information to do the stated job without guessing a missing model, measurement or binding? If not, narrow the claim or stop. A natural-language description is not an executable netlist.
-- For evaluation, remove solution hints and privileged reference data. For assistance, note which proposed changes still require local validation. Check all follow-up feedback under the same policy. Never label a draft safe for automatic publication.
+```json
+{
+  "task": "sizing", "purpose": "assistance", "level": "L3",
+  "exclude": ["process", "supply", "architecture"],
+  "requires": ["function", "controls", "specifications"],
+  "fields": {
+    "function": "generic", "controls": "device_roles", "dimensions": "relative",
+    "operating_point": "qualitative", "specifications": "margin_only", "response": "normalized"
+  }
+}
+```
+
+Omitted fields mean `remove`. Intersect the user's explicit permission, field choices and level. **Exclusions always win.** Stop on conflicts, unknown fields, an empty plan or missing required information. Ask before any change of scope. `requires` lists fields necessary for this task, not a grant of permission. Sizing always requires semantic controls and specifications.
+
+Each method below lists the **last** level where it is allowed; `remove` is always available. These limits do not authorize disclosure of a particular fact. In particular, round or bin L4 feedback and check combinations across turns.
+
+| Field | Representation and last allowed level |
+|---|---|
+| `identity` | remove only |
+| `function` | exact L3, generic L4 |
+| `architecture` | exact L2, generalize L3 |
+| `topology`, `hierarchy` | retain L2, abstract L3 |
+| `process` | retain L1, generic L2 |
+| `dimensions` | retain L1, symbolic L2, relative L3 |
+| `supply` | retain L1, qualitative L4 |
+| `controls` | device_roles L3, functional L4 |
+| `operating_point` | retain L1, qualitative L4 |
+| `specifications` | exact L3, margin_only L4, range L4 |
+| `response` | measured L3, normalized L4, qualitative L4 |
+| `layout` | groups L3, challenge L4 |
+
+## Local decision record
+
+Use separate privacy and utility findings. Do not include raw sensitive values. For example:
+
+```json
+{
+  "privacy": {"status": "pass", "findings": []},
+  "utility": {"status": "incomplete", "findings": ["missing_load_definition"]},
+  "release_status": "needs_revision"
+}
+```
+
+A privacy `fail` means `blocked`. Any other non-pass means `needs_revision`. Two passes mean `human_review`, never automatic release. Keep findings empty only for a pass. Repeat both reviews if the draft or relevant history changes.
+
+Optional local command from the Skill folder: `python3 scripts/validate_policy.py policy.json --review review.json`. Without `--review`, check only the plan. Exit 0 means consistent plan or eligible for human review, 1 means a policy conflict or unresolved review, 2 means invalid input. The checker cannot inspect the brief, infer missing permissions or prove safety.

@@ -27,7 +27,19 @@ For **assistance**, include approved context that helps the designer. For **eval
 
 The [disclosure policy](skills/analog-sanitize/references/disclosure.md) limits what may come from the original: **L1** removes identity, **L2** also removes process and absolute parameter details, **L3** retains selected structural relationships, and **L4** retains approved semantics without the original graph. L1 and L2 still reveal topology. A full synthetic netlist at L4 is an independent exercise, not a renamed private circuit.
 
-## Optional local check
+## Local review
+
+Declare exactly which original facts may leave the trusted environment. In the [example policy](examples/sizing/policy.json), the input pair is named by role and width is a multiplier; source identifiers, connectivity, supply and process are excluded. Omitted fields are removed. The [privacy review](skills/analog-sanitize/references/privacy-review.md) checks combined disclosures across turns. The [utility review](skills/analog-sanitize/references/utility-review.md) asks whether a recipient can still do the job.
+
+Keep the [review record](examples/sizing/review.json) separate from the recipient's brief. Two passes mean **human review**, not permission to send. A privacy failure blocks the draft. Other unresolved checks require revision. The optional [schemas](schemas/) describe file structure; use the local checker for cross-field conflicts:
+
+```sh
+python3 skills/analog-sanitize/scripts/validate_policy.py examples/sizing/policy.json --review examples/sizing/review.json
+```
+
+This validates declarations, not the actual contents of a candidate. It does not infer the owner's permissions.
+
+## Optional local term check
 
 With Python 3.9+ and no third-party packages, check one UTF-8 draft against a private text file containing one literal per line:
 
@@ -35,12 +47,14 @@ With Python 3.9+ and no third-party packages, check one UTF-8 draft against a pr
 python3 skills/analog-sanitize/scripts/check_terms.py --terms /private/terms.txt /candidate/brief.md
 ```
 
-The checker reports line numbers, never the listed terms. It uses Unicode normalization and case-insensitive substring matching within each line. Exit codes: `0` no listed hits, `1` matches, `2` invalid input. It cannot detect structural disclosure or certify a release. Run tests with `python3 -m unittest discover -s tests -v`.
+The checker reports line numbers, never the listed terms. It normalizes Unicode, removes formatting controls and matches case-insensitive substrings within each line. Standalone quantity entries such as `8 µm` also flag common engineering forms such as `8u` and `8e-6`. This conservative comparison ignores physical dimensions and may overmatch. It does not evaluate expressions, resolve parameters, detect structural disclosure or certify a release. Exit codes: `0` no listed hits, `1` matches, `2` invalid input.
 
 This is a guided drafting and review workflow, not a netlist parser, simulator, optimizer or automatic anonymization guarantee. All examples are invented. Keep real designs outside the repository.
 
 ## Project
 
 [Roadmap and acceptance criteria](docs/ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing notes](AGENTS.md) · [MIT license](LICENSE)
+
+Run `python3 -m unittest discover -v` from the root. CI also installs PyYAML and jsonschema for metadata and schema tests. These are development tools, not Skill runtime requirements.
 
 If you redistribute the Skill separately, include the copyright and permission notice.

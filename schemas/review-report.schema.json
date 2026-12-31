@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local-only decision record (validate_policy.py checks consistency)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["privacy", "utility", "release_status"],
+  "properties": {
+    "privacy": {"$ref": "#/$defs/review"},
+    "utility": {"$ref": "#/$defs/review"},
+    "release_status": {"enum": ["blocked", "needs_revision", "human_review"]}
+  },
+  "$defs": {
+    "review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "findings"],
+      "properties": {
+        "status": {"enum": ["pass", "fail", "incomplete"]},
+        "findings": {"type": "array", "items": {"type": "string", "pattern": "\\S"}}
+      }
+    }
+  }
+}

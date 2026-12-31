@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local disclosure plan (also check cross-field limits with validate_policy.py)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task", "purpose", "level", "fields"],
+  "properties": {
+    "task": {"enum": ["analysis", "behavioral", "sizing", "layout"]},
+    "purpose": {"enum": ["assistance", "evaluation"]},
+    "level": {"enum": ["L1", "L2", "L3", "L4"]},
+    "exclude": {"$ref": "#/$defs/fields"},
+    "requires": {"$ref": "#/$defs/fields"},
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "identity": {"enum": ["remove"]},
+        "function": {"enum": ["remove", "exact", "generic"]},
+        "architecture": {"enum": ["remove", "exact", "generalize"]},
+        "topology": {"enum": ["remove", "retain", "abstract"]},
+        "hierarchy": {"enum": ["remove", "retain", "abstract"]},
+        "process": {"enum": ["remove", "retain", "generic"]},
+        "dimensions": {"enum": ["remove", "retain", "symbolic", "relative"]},
+        "supply": {"enum": ["remove", "retain", "qualitative"]},
+        "controls": {"enum": ["remove", "device_roles", "functional"]},
+        "operating_point": {"enum": ["remove", "retain", "qualitative"]},
+        "specifications": {"enum": ["remove", "exact", "margin_only", "range"]},
+        "response": {"enum": ["remove", "measured", "normalized", "qualitative"]},
+        "layout": {"enum": ["remove", "groups", "challenge"]}
+      }
+    }
+  },
+  "$defs": {
+    "fields": {
+      "type": "array", "uniqueItems": true,
+      "items": {"enum": ["identity", "function", "architecture", "topology", "hierarchy", "process", "dimensions", "supply", "controls", "operating_point", "specifications", "response", "layout"]}
+    }
+  }
+}

@@ -1,12 +1,12 @@
 """Keep the skill copyable and the worked examples discoverable."""
 
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 try:
     import yaml

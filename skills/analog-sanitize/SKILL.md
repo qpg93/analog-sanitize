@@ -16,7 +16,7 @@ Preserve the engineering reasoning the recipient needs. Do not assume that chang
 
 ## 2. Choose what crosses the boundary
 
-Read [Disclosure and review](references/disclosure.md). Treat the level as a ceiling, not permission to release every field. Apply stricter user exclusions. If a task requires a prohibited fact, offer a narrower task or an independent proxy; never relax the policy silently.
+Read the [field policy and decision rules](references/disclosure.md). Build a local allowlist from the recipient's need, level and explicit permissions. Omit unlisted fields. If a required field is prohibited, stop and propose a narrower task or independent proxy for approval. Do not relax exclusions. An optional local plan check is available in `scripts/validate_policy.py`.
 
 - **Assistance:** include permitted engineering context that improves decisions. Distinguish advice from changes that can be mapped back and verified locally.
 - **Evaluation:** preserve the problem, not the solution. Withhold diagnoses, inferred groupings, preferred moves, golden outputs and scoring internals when the solver must discover them.
@@ -36,10 +36,12 @@ Write from allowed facts, not by lightly editing source text. Keep targets, obse
 
 ## 4. Review and return
 
-Apply the review checklist in the disclosure guide. Return one self-contained **candidate brief for local review**, in the user's language unless specified otherwise:
+Run two distinct reviews. Use [privacy review](references/privacy-review.md) on the trusted side, including prior disclosures. Apply [utility review](references/utility-review.md) from the recipient's perspective. Keep findings local. A privacy failure blocks the handoff; any other unresolved finding requires revision. Return only a local limitation or question in either case.
+
+After both pass, return one self-contained **candidate brief for human review**, in the user's language unless specified otherwise:
 
 1. **Goal and deliverable** — what the recipient should do or return.
 2. **Available design information** — only the allowed representation, roles, conditions and evidence.
 3. **Constraints and acceptance** — limits, success criteria, and any unsupported uses.
 
-If blocked, return only a local clarification or limitation, not a partial handoff. Keep source-to-alias maps, simulations and reviewer notes out of the brief. Do not overwrite sources, save files unless requested, or transmit anything to a recipient. Human approval is required before release.
+Keep source-to-alias maps, raw simulations and reviewer notes out of the brief. Do not overwrite sources, save files unless requested, or transmit anything to a recipient. Human approval is required before release.
