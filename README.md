@@ -53,6 +53,14 @@ python3 skills/analog-sanitize/scripts/validate_policy.py examples/sizing/policy
 
 This validates declarations, not the actual contents of a candidate. It does not infer the owner's permissions.
 
+## Optional measurement check
+
+The [measurement adapter](skills/analog-sanitize/references/measurements.md) checks one design point against private definitions without running a simulator. Missing or failed conditions suppress aggregate margins. The output is for the owner, not a release packet.
+
+```sh
+python3 skills/analog-sanitize/scripts/check_measurements.py examples/two-stage-ota/source/limits.json examples/two-stage-ota/source/round-2.csv
+```
+
 ## Optional local term check
 
 With Python 3.9+ and no third-party packages, check one UTF-8 draft against a private text file containing one literal per line:

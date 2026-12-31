@@ -34,7 +34,7 @@ For a source netlist, first [trace circuit semantics](references/circuit-semanti
 | Sizing | Semantic controls, physical trade-offs, constraints and local verification | [Sizing](references/sizing.md) |
 | Layout | Placement, matching, routing and verification challenges | [Layout](references/layout.md) |
 
-Write from allowed facts, not by lightly editing source text. Keep targets, observations, inferences and unknowns distinct. Avoid anonymous variable-only optimization. If the deliverable is a proxy, state what it tests and what cannot transfer.
+For existing local measurements, optionally check [definitions, units and condition coverage](references/measurements.md) before summarizing. Write from allowed facts, not by lightly editing source text. Keep targets, observations, inferences and unknowns distinct. Avoid anonymous variable-only optimization. If the deliverable is a proxy, state what it tests and what cannot transfer.
 
 ## 4. Review and return
 

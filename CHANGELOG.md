@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Check local measurement definitions, units and condition coverage without executing a simulator.
 - Calibrate review decisions with 16 isolated synthetic cases and an offline evaluator. Keep expected labels out of the reviewer packets.
 - Separate solver and reviewer materials for the placement task. Check grid legality independently of centroid distance and edge exposure.
 - Add a synthetic two-stage OTA with a transistor-level fixture, four disclosure views, four tasks and a two-round sizing replay. The optional ngspice check compares original and renamed measurements.

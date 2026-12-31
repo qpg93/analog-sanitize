@@ -36,7 +36,7 @@ These are planning milestones, not release announcements. A checked box means th
 ## v0.5 · Automate bounded checks
 
 - [x] Improve [known-term matching](../skills/analog-sanitize/scripts/check_terms.py) for invisible separators and common engineering notation without echoing sensitive inputs.
-- [ ] Add an opt-in adapter for local characterization records with explicit measurement definitions, units, failed runs and coverage. Preserve the no-simulator path.
+- [x] Add an [opt-in adapter](../skills/analog-sanitize/references/measurements.md) for local characterization records with explicit measurement definitions, units, failed runs and coverage. Preserve the no-simulator path.
 
 **Acceptance:** report unsupported formats explicitly. Cross-check parsed results against independent fixture expectations. Never execute supplied decks, fetch models or transmit logs automatically.
 

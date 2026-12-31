@@ -1,0 +1,5 @@
+condition,metric,unit,status,value
+nominal,gain_db,dB,ok,70.78318
+nominal,crossover_hz,Hz,ok,20282070
+nominal,phase_margin_deg,deg,ok,55.58532
+nominal,power_uw,uW,ok,247.1808
