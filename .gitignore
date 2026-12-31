@@ -1,0 +1,27 @@
+# Keep design work outside this repository. These exclusions are a backstop.
+.env
+.env.*
+private/
+local/
+runs/
+*.terms
+*.cdl
+*.sp
+*.spi
+*.spice
+*.scs
+*.lib
+*.gds
+*.gdsii
+*.oas
+*.raw
+*.log
+*.psf/
+
+# Development caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

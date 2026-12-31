@@ -1,0 +1,4 @@
+interface:
+  display_name: "Analog Sanitize"
+  short_description: "Prepare analog IC tasks for external design review"
+  default_prompt: "Use $analog-sanitize to draft an L3 sizing brief for design assistance, keeping circuit roles and hiding the original netlist and process details."
