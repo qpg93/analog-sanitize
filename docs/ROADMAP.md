@@ -49,8 +49,8 @@ These are planning milestones, not release announcements. A checked box means th
 
 ## v0.7 · Robust analog sizing
 
-- [ ] Exercise load variation, synthetic process/supply/temperature corners, semantic operating-point diagnostics and local sensitivity probes.
-- [ ] Summarize seeded variation trials and compare feasible power/area trade-offs. Keep failures in the denominator.
+- [x] [Exercise load variation](../examples/two-stage-ota/README.md#stress-the-nominal-result), synthetic process/supply/temperature corners, semantic operating-point diagnostics and local sensitivity probes.
+- [x] [Summarize seeded variation trials](../tools/robust_ota.py) and compare feasible power/area trade-offs. Keep failures in the denominator.
 
 **Acceptance:** reproduce the nominal winner failing at 2.2 pF. Exclude incomplete or infeasible points from the Pareto set. Never interpret a synthetic distribution as foundry yield.
 

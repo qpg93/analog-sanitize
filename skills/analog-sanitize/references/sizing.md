@@ -27,6 +27,13 @@ Request changes, expected physical effects, competing risks and discriminating l
 3. Validate the update, run only authorized tests and compute signed margins from unrounded results. Report missing evidence rather than ranking failed runs. Compare only feasible options under the same conditions. A point dominates another if it is no worse on every objective and better on at least one. Keep alternatives when power and area trade off; label any area proxy.
 4. Recheck new observations against all earlier disclosures. Share only approved feedback, not the local binding or simulator output. Stop at the agreed budget or if the next useful observation cannot be shared. Keep a failed or inconclusive search distinct from a proof of infeasibility.
 
+## Test robustness, not just nominal fit
+
+- Freeze required process, supply, temperature, bias, load and mode combinations before ranking. Distinguish a small stress set from an exhaustive Cartesian sweep. Compare worst power and area only over the same complete set; retain numerical resolution when judging near ties.
+- At the specified bias record the device role, current direction and model convention. For an NMOS with positive drain current, `gm/Id` (1/V) indicates transconductance efficiency, `gm/gds` is a local intrinsic gain, and `VDS - VDSAT` (V) is a model-dependent headroom diagnostic. Adapt signs for PMOS. Treat tiny denominators and missing diagnostics as unknown. None of these alone establishes loop stability.
+- Probe one legal step each side of the same setting with all linked devices moving together. Half the difference is the local change per step, not a global derivative. At a bound label any one-sided probe. Recheck interactions before extrapolating.
+- Keep statistical trials separate from deterministic corners. Specify variations, correlations, sample count, seed, failure definition and model provenance. Reuse the same draws across candidates. Count failed simulations and give the full denominator, not a success fraction conditioned on convergence. Do not infer process yield from invented distributions or a handful of trials.
+
 ## Keep verification internal
 
 Check each proposal against allowed controls and ranges before applying it to a private working copy. Enforce matching, legal grids, finger counts and bias dependencies. Reject impossible combinations rather than silently clipping them. Only an authorized local run on the original design and agreed tests can establish feasibility. Recheck all required conditions before accepting changes. Share only reviewed, budgeted feedback, never raw logs. A macro model fitted at one point does not preserve sizing sensitivities.

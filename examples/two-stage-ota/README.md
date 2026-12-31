@@ -21,3 +21,20 @@ This example uses hand-selected [proposals](review/proposals.json), not model pr
 2. Trade more of that headroom for phase margin with a larger compensation scale. Reduce current and widen the pair further. **Reviewed feedback:** the second point passes all four nominal limits with little crossover headroom. Power fell while gate area rose relative to the baseline. This is not a PVT result, a global optimum or an area estimate for a full chip.
 
 Run `python3 tools/replay_ota.py` from the repository root to replay the stored observations. The script reports **owner-side** bindings and metrics, not a handoff. To repeat the measurements on a trusted host, first inspect the example deck and then explicitly run `python3 tools/replay_ota.py --simulate`. This invokes `ngspice` on the bundled teaching fixture only, compares the original and L1 measurements, and checks the stored numbers. Tested with ngspice 44.2. No solver is run during an ordinary Skill invocation.
+
+## Stress the nominal result
+
+After inspecting the [lab](../../tools/robust_ota.py), run from the root with ngspice:
+
+```sh
+python3 -m tools.robust_ota --simulate --envelope loads --seed 17 --samples 8
+python3 -m tools.robust_ota --simulate --envelope corners --seed 17 --samples 8
+```
+
+This separate exercise applies the same numeric limits beyond their nominal scope. It adds [three exploratory settings](review/load-probes.json) to the recorded rounds. The load sweep uses 1.8, 2.0 and 2.2 pF. The larger set adds two combined stresses: 90% of both KP values, 1.71 V, 85 °C, 2.2 pF; and 110%, 1.89 V, −20 °C, 1.8 pF. These are invented perturbations of level-1 models, not a process qualification.
+
+On ngspice 47, round two has 57.08°, 55.59° and **54.18°** of phase margin as load rises. The last falls short by 0.82°. The slow/hot stress also loses 17.22% of required crossover. At nominal bias the input NMOS has `gm/Id` 10.37/V, `gm/gds` 269, `VDSAT` 0.193 V and 0.699 V of drain headroom. Centered one-step probes suggest extra compensation buys 0.70° but costs 0.77 MHz. It cannot be assumed to repair both failures.
+
+The load-only front retains `narrow` and `lower_bias`: their gate areas are 159.2 and 160 µm², with worst power 239.9834 and 239.9823 µW. That power difference is too small to justify choosing a winner in practice. `higher_bias` is dominated. No sampled point clears the larger stress set; an empty front is not proof of infeasibility. The area proxy omits compensation capacitance and routing.
+
+Each point also sees the same independent normal draws of load (2 ± 0.05 pF), rail (1.8 ± 0.015 V) and common KP multiplier (1 ± 0.025), at 27 °C; ± denotes one standard deviation. Round two passes 5 of 8 draws here. This is not mismatch or yield evidence. Trial misses do not redefine corner feasibility. A simulation failure stays in the requested count, disqualifies ranking and sets a nonzero exit status. A completed experiment with no feasible point exits zero.

@@ -14,7 +14,7 @@ The [two-stage OTA walkthrough](examples/two-stage-ota/) starts with seven MOS d
 | Target phase margin 55°, observed 53.82° | Phase margin is 1.18° short |
 | Map round two to 9.2 µm per device | Propose 1.15 times the original width |
 
-[Source](examples/two-stage-ota/source/circuit.sp) → [L1](examples/two-stage-ota/levels/L1.sp) · [L2](examples/two-stage-ota/levels/L2.sp) · [L3](examples/two-stage-ota/levels/L3.md) · [L4](examples/two-stage-ota/levels/L4.md). Run `python3 tools/replay_ota.py` to replay two recorded rounds locally without a simulator. The numerical comparison checks the teaching fixture, not a production process.
+[Source](examples/two-stage-ota/source/circuit.sp) → [L1](examples/two-stage-ota/levels/L1.sp) · [L2](examples/two-stage-ota/levels/L2.sp) · [L3](examples/two-stage-ota/levels/L3.md) · [L4](examples/two-stage-ota/levels/L4.md). Run `python3 tools/replay_ota.py` to replay two recorded rounds locally without a simulator. The numerical comparison checks the teaching fixture, not a production process. The [optional ngspice lab](examples/two-stage-ota/README.md#stress-the-nominal-result) shows why the nominal winner fails under heavier loading.
 
 ## Try it
 

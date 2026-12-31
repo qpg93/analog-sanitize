@@ -1,0 +1,5 @@
+{
+  "narrow": {"input_width": 0.95, "tail_current": 0.80, "compensation": 0.95},
+  "higher_bias": {"input_width": 0.95, "tail_current": 0.85, "compensation": 1.00},
+  "lower_bias": {"input_width": 1.00, "tail_current": 0.80, "compensation": 1.00}
+}

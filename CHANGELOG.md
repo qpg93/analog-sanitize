@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **v0.7:** Stress the OTA under multiple loads and invented process, rail and temperature perturbations. Compare complete corner sets, operating-point clues, local sensitivities and seeded trials.
 - **v0.6:** Reject stale handoff reviews and OTA evidence. Bind exact draft bytes and declared history to review records. Replay and CSV checks share limits and explicit positive domains.
 - Check local measurement definitions, units and condition coverage without executing a simulator.
 - Calibrate review decisions with 16 isolated synthetic cases and an offline evaluator. Keep expected labels out of the reviewer packets.
