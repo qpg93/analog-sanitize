@@ -1,6 +1,10 @@
 {
-  "format": "history-1",
+  "format": "history-2",
   "recipient": "synthetic-designer-A",
+  "facts": {
+    "gain": [], "crossover": ["unity_crossing"],
+    "phase": ["phase_margin"], "power": ["P_DC"]
+  },
   "prior": {},
   "proposed": {
     "gain": ["margin"], "crossover": ["margin"],

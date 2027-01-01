@@ -57,7 +57,7 @@ class PolicyTests(unittest.TestCase):
         context = json.loads((EXAMPLE / 'context.json').read_text())
         for change in [dict(plan=dict(self.policy, purpose='evaluation')),
                        dict(candidate=b'other'), dict(context=dict(context, recipient='B')),
-                       dict(context=dict(context, prior={'prior_fact': ['target']}))]:
+                       dict(context=dict(context, prior={'gain': ['margin']}))]:
             args = dict(plan=self.policy, report=old)
             args.update(change)
             result = self.run_check(**args)
@@ -65,8 +65,25 @@ class PolicyTests(unittest.TestCase):
             self.assertIn('stale_review', result.stdout)
         context.update(prior={'power': ['observation']}, protected={'power': ['target']})
         self.assertEqual(policy_api.history_problems(context), {'cumulative_disclosure'})
-        context['prior'] = {'other': ['observation']}
+        context['prior'] = {'gain': ['observation']}
         self.assertFalse(policy_api.history_problems(context))
+
+    def test_fact_registry_unifies_releases_and_rejects_ambiguity(self):
+        context = json.loads((EXAMPLE / 'context.json').read_text())
+        context.update(prior={'power': ['margin']}, protected={'p_dc': ['target']})
+        for key in ('power', 'power ', 'POWER', 'P_DC', 'Ｐ_DC'):
+            context['proposed'] = {key: ['observation']}
+            self.assertEqual(policy_api.history_problems(context), {'cumulative_disclosure'})
+        context['proposed'] = {'phase': ['observation']}
+        self.assertFalse(policy_api.history_problems(context))
+        for change in [dict(prior={'unknown': ['margin']}), dict(facts={'power': ['Power ']}),
+                       dict(facts=dict(context['facts'], phase=[' P_DC'])), dict(facts=[]),
+                       dict(facts={'power': ['p\u200b_dc']}), dict(proposed={'power': ['unknown']})]:
+            with self.assertRaises(ValueError):
+                policy_api.history_problems(dict(context, **change))
+        del context['facts']
+        context.update(format='history-1', proposed={'power': ['observation']}, protected={'power': ['target']})
+        self.assertEqual(policy_api.history_problems(context), {'cumulative_disclosure'})
 
     def test_ceiling_and_explicit_veto(self):
         self.assertEqual(self.run_check(self.policy).returncode, 0)
@@ -117,7 +134,7 @@ class PolicyTests(unittest.TestCase):
     @unittest.skipUnless(jsonschema, 'CI installs jsonschema for schema checks')
     def test_contract_examples(self):
         for name, file in [('disclosure-policy', 'policy.json'), ('review-report', 'review.json'),
-                           ('disclosure-history', 'context.json'), ('measurements', '../two-stage-ota/source/limits.json')]:
+                           ('disclosure-history-2', 'context.json'), ('measurements', '../two-stage-ota/source/limits.json')]:
             schema = json.loads((ROOT / 'schemas' / (name + '.schema.json')).read_text())
             data = json.loads((EXAMPLE / file).read_text())
             self.assertEqual(schema['$id'], 'urn:analog-sanitize:' + data['format'])

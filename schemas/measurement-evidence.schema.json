@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:analog-sanitize:evidence-1",
+  "title": "Owner-only simulation identities, measurement precision and CSV binding",
+  "type": "object", "additionalProperties": false,
+  "required": ["format", "design_id", "proposal_id", "fixture_id", "model_id", "simulations", "absolute_error", "binding"],
+  "properties": {
+    "format": {"const": "evidence-1"},
+    "design_id": {"$ref": "#/$defs/id"},
+    "proposal_id": {"$ref": "#/$defs/id"},
+    "fixture_id": {"$ref": "#/$defs/id"},
+    "model_id": {"$ref": "#/$defs/id"},
+    "simulations": {
+      "type": "object", "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/id"}
+    },
+    "absolute_error": {
+      "type": "object", "minProperties": 1,
+      "additionalProperties": {"type": "string", "pattern": "^[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]{1,3})?$"}
+    },
+    "binding": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "$defs": {"id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$"}}
+}

@@ -4,7 +4,9 @@
 import argparse
 import hashlib
 import json
+import re
 import sys
+import unicodedata
 from pathlib import Path
 
 # Last level at which the representation of an ORIGINAL fact is admissible.
@@ -101,22 +103,49 @@ def review_status(review):
     return status
 
 
+def fact_key(name):
+    require(isinstance(name, str))
+    key = unicodedata.normalize('NFKC', name).strip().casefold()
+    require(re.fullmatch('[a-z][a-z0-9_.-]{0,95}', key))
+    return key
+
+
+def fact_registry(facts):
+    require(isinstance(facts, dict))
+    index = {}
+    for fact, aliases in facts.items():
+        require(fact_key(fact) == fact and isinstance(aliases, list))
+        for name in [fact, *aliases]:
+            key = fact_key(name)
+            require(key not in index)
+            index[key] = fact
+    return index
+
+
 def history_problems(context):
     """Check declared combinations, not natural-language content or past recipients."""
-    require(context.get('format') == 'history-1')
-    require(context.keys() == {'format', 'recipient', 'prior', 'proposed', 'protected'})
+    fields = {'format', 'recipient', 'prior', 'proposed', 'protected'}
+    registry = None
+    if context.get('format') == 'history-2':
+        require(context.keys() == fields | {'facts'})
+        registry = fact_registry(context['facts'])
+    else:
+        require(context.get('format') == 'history-1' and context.keys() == fields)
     require(isinstance(context['recipient'], str) and context['recipient'].strip())
     names = {'observation', 'target', 'margin'}
-    facts = {}
+    facts, protected = {}, {}
     for section in ('prior', 'proposed', 'protected'):
         records = context[section]
         require(isinstance(records, dict))
         for key, forms in records.items():
             require(key.strip() and isinstance(forms, list) and forms)
             require(len(set(forms)) == len(forms) and set(forms) <= names)
-            if section != 'protected':
-                facts.setdefault(key, set()).update(forms)
-    for key, hidden in context['protected'].items():
+            if registry is not None:
+                key = registry.get(fact_key(key))
+                require(key is not None)
+            target = protected if section == 'protected' else facts
+            target.setdefault(key, set()).update(forms)
+    for key, hidden in protected.items():
         visible = facts.get(key, set())
         if visible.intersection(hidden) or len(visible) >= 2:
             return {'cumulative_disclosure'}

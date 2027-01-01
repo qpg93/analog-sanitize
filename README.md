@@ -59,11 +59,16 @@ For a new review, replace `--review examples/sizing/review.json` with `--fingerp
 
 ## Optional measurement check
 
-The [measurement adapter](skills/analog-sanitize/references/measurements.md) checks one design point against private definitions without running a simulator. Missing or failed conditions suppress aggregate margins. The output is for the owner, not a release packet.
+The [measurement adapter](skills/analog-sanitize/references/measurements.md) checks one design point without running a simulator. For the synthetic example, export a verified recorded point into a new private directory. A bound check rejects mixed rows and stale evidence; a comparison too close to call at the declared precision is `inconclusive`.
 
 ```sh
-python3 skills/analog-sanitize/scripts/check_measurements.py examples/two-stage-ota/source/limits.json examples/two-stage-ota/source/round-2.csv
+work=$(mktemp -d)
+python3 -m tools.export_ota round_2 "$work/point"
+python3 skills/analog-sanitize/scripts/check_measurements.py examples/two-stage-ota/source/limits.json \
+  "$work/point/readings.csv" --evidence "$work/point/evidence.json"
 ```
+
+Keep the expected run identities and evidence record on the owner side. Without `--evidence`, the old five-column format checks coverage and arithmetic only, not provenance. Missing or failed conditions suppress aggregate margins. Neither output is a release packet.
 
 ## Optional local term check
 

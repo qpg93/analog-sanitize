@@ -97,9 +97,9 @@ These are planning milestones, not release announcements. A checked box means th
 
 ## v0.13 · Engineering data integrity
 
-- [ ] Bind measurement rows to one design, proposal, fixture, model revision and condition-specific simulation. Preserve the ability to rescore unchanged evidence against a new limit.
-- [ ] Distinguish an unresolved comparison at measurement precision from a clear pass or miss. Retain unit, domain, failure and coverage checks.
-- [ ] Resolve recipient history through stable fact IDs and explicitly declared aliases. Apply the target simulator's name rules to control collisions.
+- [x] [Bind measurement rows](../tools/export_ota.py) to one design, proposal, fixture, model revision and condition-specific simulation. Preserve the ability to rescore unchanged evidence against a new limit.
+- [x] [Distinguish an unresolved comparison](../skills/analog-sanitize/references/measurements.md) at measurement precision from a clear pass or miss. Retain unit, domain, failure and coverage checks.
+- [x] [Resolve recipient history](../skills/analog-sanitize/references/disclosure.md) through stable fact IDs and explicitly declared aliases. Apply [ngspice name rules](../tools/replay_ota.py) to OTA control collisions.
 
 **Acceptance:** at a 21 MHz minimum crossover, neither recorded OTA round passes. Combining round one's crossover with round two's phase margin must not produce a verified pass. Reject ambiguous fact aliases and conflicting `M31.W` / `m31.w` bindings for ngspice. Keep older formats distinguishable from stronger evidence.
 

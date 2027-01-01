@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:analog-sanitize:history-2",
+  "title": "Private recipient history with an explicit fact registry",
+  "type": "object", "additionalProperties": false,
+  "required": ["format", "recipient", "facts", "prior", "proposed", "protected"],
+  "properties": {
+    "format": {"const": "history-2"},
+    "recipient": {"type": "string", "pattern": "\\S"},
+    "facts": {
+      "type": "object", "propertyNames": {"pattern": "^[a-z][a-z0-9_.-]{0,95}$"},
+      "additionalProperties": {
+        "type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "\\S"}
+      }
+    },
+    "prior": {"$ref": "#/$defs/records"},
+    "proposed": {"$ref": "#/$defs/records"},
+    "protected": {"$ref": "#/$defs/records"}
+  },
+  "$defs": {
+    "records": {
+      "type": "object", "propertyNames": {"pattern": "\\S"},
+      "additionalProperties": {
+        "type": "array", "minItems": 1, "uniqueItems": true,
+        "items": {"enum": ["observation", "target", "margin"]}
+      }
+    }
+  }
+}

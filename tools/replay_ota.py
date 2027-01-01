@@ -54,6 +54,7 @@ def bind(controls, proposal):
     if not isinstance(proposal, dict) or proposal.keys() != controls.keys():
         raise ValueError('missing or unexpected control')
     result = {}
+    assigned = set()
     for key, spec in controls.items():
         value = proposal[key]
         if type(value) not in (int, float) or not spec['min'] <= value <= spec['max']:
@@ -62,8 +63,10 @@ def bind(controls, proposal):
         if (scale - 1) % Decimal(str(spec['step'])):
             raise ValueError('off-grid scale')
         for target in spec['targets']:
-            if target in result:
+            # ngspice ignores case; keep the whole scoped path, not just the leaf device.
+            if target.casefold() in assigned:
                 raise ValueError('overlapping control bindings')
+            assigned.add(target.casefold())
             result[target] = Decimal(str(spec['baseline'])) * scale
     return result
 

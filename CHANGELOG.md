@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **v0.13:** Add `evidence-1` bound measurement exports with per-run identity and precision checks, `history-2` fact registries for cumulative review and case-insensitive ngspice binding checks. Retain the legacy coverage-only CSV and literal-key history formats. See [migration](docs/CONTRACTS.md).
 - **v0.12:** Freeze local formats and validate clean Git snapshots in CI. Build a deterministic, allowlisted Skill ZIP including the MIT notice. **Incompatible change:** unversioned plans, ledgers, bound reviews and limit files require [manual migration](docs/CONTRACTS.md).
 - **v0.11 tooling:** Define an owner-only pilot protocol. Reconcile planned trials, review roles and evidence receipts without publishing private identifiers. No industrial pilot has been completed.
 - **v0.10:** Add a paired, two-seed decision benchmark with opt-in local model execution, provenance checks and separate identifier and utility counts. Reject empty generations. Report 64 completed synthetic responses from two local models, including low accuracy and choice bias.

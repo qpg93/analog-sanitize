@@ -60,6 +60,18 @@ class OtaTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ota.bind(self.controls, base)
 
+    def test_ngspice_binding_collisions_compare_the_entire_scoped_path(self):
+        base = self.proposals['baseline']
+        self.controls['tail_current']['targets'].append('m31.w')
+        with self.assertRaisesRegex(ValueError, 'overlapping'):
+            ota.bind(self.controls, base)
+        self.controls['tail_current']['targets'].pop()
+        self.controls['input_width']['targets'] = ['X1.M31.W', 'X2.m31.w']
+        self.assertIn('X2.m31.w', ota.bind(self.controls, base))
+        self.controls['input_width']['targets'].append('x1.m31.w')
+        with self.assertRaisesRegex(ValueError, 'overlapping'):
+            ota.bind(self.controls, base)
+
     def test_replay_from_baseline_without_running_a_deck(self):
         with patch.object(ota.subprocess, 'run', side_effect=AssertionError):
             start, first, second = ota.replay()

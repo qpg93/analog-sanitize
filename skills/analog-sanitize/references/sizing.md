@@ -22,7 +22,7 @@ Request changes, expected physical effects, competing risks and discriminating l
 
 ## Round-trip protocol
 
-1. Freeze the baseline and the approved roles. For each control keep a private unit, target group, baseline value, min/max and step. Share only permitted scale information. Reject conflicting targets. Record the total evaluation budget.
+1. Freeze the baseline and the approved roles. For each control keep a private unit, target group, baseline value, min/max and step. Share only permitted scale information. Reject conflicting targets after resolving parameter aliases and applying the simulator's name rules to the entire scoped path. For ngspice, `M31.W` and `m31.w` in one scope collide, but the same leaf in two separate instances need not. Record the total evaluation budget.
 2. Ask for a complete setting per round, expected physics, a competing effect and a local check. Example: after a width scale of 1.10, a second proposal of 1.15 means 1.15 times the **original** width. It is not another 15% increase.
 3. Validate the update, run only authorized tests and compute signed margins from unrounded results. Report missing evidence rather than ranking failed runs. Compare only feasible options under the same conditions. A point dominates another if it is no worse on every objective and better on at least one. Keep alternatives when power and area trade off; label any area proxy.
 4. Recheck new observations against all earlier disclosures. Share only approved feedback, not the local binding or simulator output. Stop at the agreed budget or if the next useful observation cannot be shared. Keep a failed or inconclusive search distinct from a proof of infeasibility.
