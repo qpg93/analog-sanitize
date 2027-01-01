@@ -89,6 +89,69 @@ These are planning milestones, not release announcements. A checked box means th
 
 **Acceptance:** invalid or incompatible records are rejected. The installed Skill remains standalone; optional lab tools stay outside its runtime.
 
+## Next development sequence
+
+**P0:** harden the evidence boundary first (v0.13). Then try the v0.16 sizing round trip on the existing OTA while building reusable semantic extraction (v0.14) and inference checks (v0.15). A working scripted exchange is not evidence that an agent can generate a safe brief or propose a useful design change.
+
+**P1:** broaden circuit coverage and compare actual design outcomes before introducing adaptive disclosure and industrial adapters. The [permissioned pilot](PILOT.md) remains a separate gate. Version contracts independently of these milestones; see the [compatibility rule](CONTRACTS.md).
+
+## v0.13 · Engineering data integrity
+
+- [ ] Bind measurement rows to one design, proposal, fixture, model revision and condition-specific simulation. Preserve the ability to rescore unchanged evidence against a new limit.
+- [ ] Distinguish an unresolved comparison at measurement precision from a clear pass or miss. Retain unit, domain, failure and coverage checks.
+- [ ] Resolve recipient history through stable fact IDs and explicitly declared aliases. Apply the target simulator's name rules to control collisions.
+
+**Acceptance:** at a 21 MHz minimum crossover, neither recorded OTA round passes. Combining round one's crossover with round two's phase margin must not produce a verified pass. Reject ambiguous fact aliases and conflicting `M31.W` / `m31.w` bindings for ngspice. Keep older formats distinguishable from stronger evidence.
+
+## v0.14 · Circuit semantic extraction
+
+- [ ] Define a private representation for scoped device roles, signal and feedback paths, bias, bulk domains, matching, parameters and test conditions. Attach evidence and distinguish observed, inferred and unknown facts.
+- [ ] Exercise agent extraction from a previously unseen synthetic source. Check pin order, parameter inheritance, multiplicity and shared controls locally before deriving task-specific views.
+
+**Acceptance:** distinguish equal local names in separate instances, shared versus independent parameters, and fixture load versus internal compensation. An unresolved connection or sign must stay unknown. Never export the private representation as the brief.
+
+## v0.15 · Inference-aware privacy
+
+- [ ] Track allowed relationships across tasks and turns for the same recipient, including absolute values, ratios, units, precision and operating conditions.
+- [ ] Test whether combinations of individually permitted clues recover or materially narrow a protected fact. Compare blind inference on synthetic cases with and without those clues.
+
+**Acceptance:** detect a hidden bias current revealed by power and rail voltage under a known single-supply definition. Include independent-domain counterexamples. Report unresolved inferences and false holds separately; never offset a disclosure with utility.
+
+## v0.16 · End-to-end agent workflow
+
+- [ ] Prototype a two-round OTA sizing exchange: isolated brief, engineering proposal, private validation and mapping, local verification and a new feedback candidate for review.
+- [ ] Exercise independent internal drafting and external design sessions. Test both an approved fixture and a missing fixture requiring a local characterization plan.
+
+**Acceptance:** reject stale, illegal or over-budget proposals before simulation. Use only baseline-relative linked updates. No private bindings, raw logs or automated transmission in feedback. Repeat privacy and utility checks and require a human decision before every disclosure. A missing bench cannot produce a feasibility verdict.
+
+## v0.17 · Multi-family circuit library
+
+- [ ] Add invented folded-cascode OTA, LDO, comparator and bandgap tasks covering headroom, load transients, regeneration and startup or temperature behavior. Keep sources, questions and reviewer evidence separate.
+- [ ] Extend the layout challenge profile with routing, isolation and parasitic demands. Compare solution success and effort under matched budgets, not graph similarity alone.
+
+**Acceptance:** demonstrate at least one family-specific failure and one valid control per family. Distinguish a new design from a new bias point. Do not claim equivalent proxy difficulty from a single solution.
+
+## v0.18 · Design assistance benchmark
+
+- [ ] Compare original, expert-sanitized and Skill-generated tasks under matched model, context, trial and simulation budgets. Use original inputs only in approved environments.
+- [ ] Grade open-ended analyses, transferable sizing proposals, held-out behavioral errors and physical proxy results. Measure generation defects, privacy misses, unnecessary blocking and engineering success separately.
+
+**Acceptance:** retain invalid answers, blocked drafts, failed simulations and retries in the accounting. Report task-specific denominators and independent judgments. Control for answer-position bias and weak original-task performance observed in the [paired smoke test](../calibration/PAIRED.md).
+
+## v0.19 · Adaptive disclosure
+
+- [ ] Let a designer request a discriminating observation with an engineering rationale. Evaluate lower-disclosure alternatives and a per-recipient feedback budget locally.
+- [ ] Compare incremental decision quality and cumulative privacy risk against a fixed brief.
+
+**Acceptance:** demonstrate a useful coarse observation, a refused request and a budget stop. Never relax the authorized ceiling automatically. Each new candidate requires fresh review and human approval.
+
+## v0.20 · Industrial integration
+
+- [ ] Specify optional local adapters for SPICE, CDL and Spectre inputs and simulator or ADE exports. Cover PVT, Monte Carlo and post-layout evidence without packaging commercial tools or proprietary data.
+- [ ] Exercise isolated projects, recipient histories and offline operation with redistributable fixtures. Document unsupported dialects and the evidence needed for an owner-side qualification.
+
+**Acceptance:** reject ambiguous units, unsupported exports and cross-project record reuse. An adapter test is not a vendor certification or an industrial pilot. The copied Skill must still work without any adapter.
+
 ## v1.0 · Establish repeatability
 
 - [ ] Evaluate unseen designs across circuit families, disclosure levels and multiple models with independent review and repeat runs.
