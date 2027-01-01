@@ -4,6 +4,19 @@ The goal is to let an outside designer use analog engineering knowledge without 
 
 These are planning milestones, not release announcements. A checked box means the linked work is in the repository. An unchecked box is not a supported capability. Track shipped changes in the [changelog](../CHANGELOG.md). Keep the installed [Skill](../skills/analog-sanitize/SKILL.md) independent of this document and of repository-only tooling.
 
+## Next development sequence
+
+**Next question:** Can an internal agent prepare a useful L3 sizing brief from an unfamiliar circuit without seeing a worked answer? The [two-round lab](OTA-EXCHANGE.md) already verifies new settings locally. Its [drafting code](../tools/ota_exchange.py) still reads a handwritten L3 summary, checks a fixed device map and assumes a fresh recipient. Replaying another successful setting would not test those assumptions.
+
+| Priority | Work | Decision it enables |
+|---|---|---|
+| P0 · Start here | v0.14: build an owner-only OTA fact map and check it against the source and fixture. | Can we trust the sign, scope and physical meaning of each proposed control? |
+| P0 · In parallel | v0.15: test cumulative inference. v0.16: run a one-turn solver control on the reviewed handwritten brief. | Can the owner detect a revealing combination? Can the solver work from the handwritten brief? |
+| P0 · After v0.14, v0.15 and the solver control | v0.16: compare handwritten and Skill-generated briefs in isolated two-round sessions. | Is a failure due to extraction, disclosure limits, the solver or local verification? |
+| P1 · After the comparison | v0.17–v0.18: try a second architecture and extend the benchmark. Defer adaptive disclosure and industrial adapters until those results are available. | Which findings transfer beyond the teaching OTA? |
+
+Keep the [permissioned pilot](PILOT.md) separate. Follow the [compatibility rule](CONTRACTS.md) for new records. Keep simulation, model runners and private evidence outside the portable Skill.
+
 ## v0.1 · Define and demonstrate the boundary
 
 - [x] Publish an English-only repository with a license, contributor instructions, root test discovery and portable Skill checks.
@@ -89,12 +102,6 @@ These are planning milestones, not release announcements. A checked box means th
 
 **Acceptance:** invalid or incompatible records are rejected. The installed Skill remains standalone; optional lab tools stay outside its runtime.
 
-## Next development sequence
-
-**P0:** harden the evidence boundary first (v0.13). Then try the v0.16 sizing round trip on the existing OTA while building reusable semantic extraction (v0.14) and inference checks (v0.15). A working scripted exchange is not evidence that an agent can generate a safe brief or propose a useful design change.
-
-**P1:** broaden circuit coverage and compare actual design outcomes before introducing adaptive disclosure and industrial adapters. The [permissioned pilot](PILOT.md) remains a separate gate. Version contracts independently of these milestones; see the [compatibility rule](CONTRACTS.md).
-
 ## v0.13 · Engineering data integrity
 
 - [x] [Bind measurement rows](../tools/export_ota.py) to one design, proposal, fixture, model revision and condition-specific simulation. Preserve the ability to rescore unchanged evidence against a new limit.
@@ -105,28 +112,46 @@ These are planning milestones, not release announcements. A checked box means th
 
 ## v0.14 · Circuit semantic extraction
 
-- [ ] Define a private representation for scoped device roles, signal and feedback paths, bias, bulk domains, matching, parameters and test conditions. Attach evidence and distinguish observed, inferred and unknown facts.
-- [ ] Exercise agent extraction from a previously unseen synthetic source. Check pin order, parameter inheritance, multiplicity and shared controls locally before deriving task-specific views.
+- [ ] **First deliverable: a private fact map and regression cases.** Start with the [OTA source](../examples/two-stage-ota/source/circuit.sp) and [fixture](../examples/two-stage-ota/source/testbench.sp). Record scoped pins, device roles, signal and feedback paths, bias and bulk domains, matching, parameter dependencies and test conditions. Give each fact a stable ID, evidence or missing evidence, and a status: observed, inferred or unknown.
+- [ ] Add local checks for pin order, shared versus independent parameters, inherited overrides, width conventions, length, finger count and multiplicity. Let the agent propose roles; check claims against the supported source constructs rather than building a universal parser. An unresolved sign or width convention must block any control that depends on it.
+- [ ] Generate the L3 sizing candidate from permitted facts, legal ranges and bound baseline evidence **without reading the handwritten brief**. Trace every control to its full set of private targets. A source or mapping change invalidates the draft. Keep the map and source references private.
+- [ ] Check [task utility](../skills/analog-sanitize/references/utility-review.md) separately from policy consistency. Use supply-only plans as negative controls: they cannot support a signal-path analysis, an executable behavioral model or a placement task.
+- [ ] Repeat extraction on a new synthetic design withheld from development. Give the internal agent the authorized inputs and Skill, not the reference map, worked brief, saved proposals or answer key. Compare its unedited output with an independently prepared key. Count incorrect, omitted, unsupported and correctly withheld claims separately.
 
-**Acceptance:** distinguish equal local names in separate instances, shared versus independent parameters, and fixture load versus internal compensation. An unresolved connection or sign must stay unknown. Never export the private representation as the brief.
+**Acceptance on the teaching OTA:** use the [owner key](../examples/two-stage-ota/review/retained-semantics.md) only for grading. Test each correct case and its failure counterpart before the withheld trial.
+
+| Check | Expected result | Failure to catch |
+|---|---|---|
+| Pin order and scope | Trace the negative-first child instance through the positive-first parent. Keep equal local names in different instances distinct. | A pin swap leaves the old sign claim intact, or two instances are merged. |
+| Linked controls | A 1.15 width scale sets **both** inputs to 9.2 µm from the 8 µm baseline. | Only one member moves, an unrelated parameter changes, or round two compounds round one. |
+| Fixture boundary | Separate the internal compensation capacitor from the external load. | A compensation proposal edits the fixture or the draft invents a measured baseline without a bench. |
 
 ## v0.15 · Inference-aware privacy
 
-- [ ] Track allowed relationships across tasks and turns for the same recipient, including absolute values, ratios, units, precision and operating conditions.
-- [ ] Test whether combinations of individually permitted clues recover or materially narrow a protected fact. Compare blind inference on synthetic cases with and without those clues.
+The [current history checker](../skills/analog-sanitize/scripts/validate_policy.py) resolves aliases and combinations of forms for one fact. It does not evaluate equations between facts. The exchange tracks nominal margin forms, not a recipient's actual disclosures across sessions.
 
-**Acceptance:** detect a hidden bias current revealed by power and rail voltage under a known single-supply definition. Include independent-domain counterexamples. Report unresolved inferences and false holds separately; never offset a disclosure with utility.
+- [ ] Reconcile actual releases across turns, tasks and sessions for the same recipient. Record fact IDs, quantities or intervals, ratios, units, precision, operating conditions and electrical domains. Separate proposed, withheld and actually shared facts. Missing relevant history must stop review; a new workspace must not reset it.
+- [ ] Test two relationships first: recovering a limit from an observation and a signed margin, and recovering rail current from DC power and voltage. Propagate rounding intervals. Define the protected range and narrowing threshold with the owner before testing. Withhold the candidate on exact recovery or excessive narrowing; flag uncertain dependencies for review.
+- [ ] Compare blinded synthetic cases with and without the extra clue. Report missed disclosures, unnecessary holds and unresolved cases separately. Never trade a privacy failure for higher utility.
+
+**Acceptance:** split power and voltage across two tasks for one recipient. For a known single DC rail at the same operating point, detect recovery of **total rail current**. In the [OTA fixture](../examples/two-stage-ota/source/specifications.md), [254.3856 µW](../examples/two-stage-ota/source/characterization.json) at 1.8 V implies about 141.33 µA total, **not** the 40 µA tail current. Require evidence that the branch is the only load before equating them. Test unrelated rails, different bias points and rounded clues on both sides of the narrowing threshold.
 
 ## v0.16 · End-to-end agent workflow
 
 - [x] [Prototype a two-round OTA sizing exchange](OTA-EXCHANGE.md): isolated brief, engineering proposal, private validation and mapping, local verification and a new feedback candidate for review. Exercise recorded evidence, live ngspice and plan-only handling of a missing fixture.
-- [ ] Exercise independent internal drafting and external design sessions with and without an approved fixture. The current lab uses a handwritten L3 description and scripted controls, not independent model decisions.
+- [ ] **Isolate solver ability first.** Give an isolated solver only a human-approved handwritten candidate. Ask for one complete setting, expected physical effect, competing risk and discriminating local check. Verify it in live mode without correcting the response. A scripted answer or a stored setting replay does not establish solver ability.
+- [ ] **Connect the generated brief to the lab.** Bind the candidate and review to the verified fact map, private control mapping and recipient history. Test that a changed mapping or a newly shared fact stops the exchange before simulation. Build feedback only from approved fields of verified results.
+- [ ] **Compare the two drafting paths.** After v0.14 semantic checks and v0.15 cumulative review, run handwritten and agent-generated L3 briefs for the same design. Use fresh isolated sessions, the same solver version, matched context and generation budgets, the same baseline and fixture, and at most two proposals per session. No solver access to the checkout, mappings, raw logs or other session. Keep this comparison separate from the one-turn control.
+- [ ] **Test the missing-bench path.** Withhold the fixture and measurements from the internal agent. Require a local characterization plan covering bias, stimulus, loading, measurement definitions and failure handling. Stop before a sizing handoff or feasibility verdict.
 
-**Acceptance:** reject stale, illegal or over-budget proposals before simulation. Use only baseline-relative linked updates. No private bindings, raw logs or automated transmission in feedback. Repeat privacy and utility checks and require a human decision before every disclosure. A missing bench cannot produce a feasibility verdict.
+**Acceptance:** repeat privacy and utility reviews and require explicit human approval of the exact candidate before every disclosure, including feedback. Reject stale, illegal and over-budget proposals before simulation. Apply linked updates from the original baseline only. No automated transmission.
+
+**Report all planned trials:** count blocked briefs, invalid answers, human edits, failed simulations and completed runs. Grade physical reasoning separately from valid JSON. For each verified point report the four nominal margins and compare power and gate area only among feasible points. Report the [heavier-load check](../examples/two-stage-ota/README.md#stress-the-nominal-result) separately. If the solver fails on the handwritten control, investigate that baseline before attributing failure to sanitization.
 
 ## v0.17 · Multi-family circuit library
 
-- [ ] Add invented folded-cascode OTA, LDO, comparator and bandgap tasks covering headroom, load transients, regeneration and startup or temperature behavior. Keep sources, questions and reviewer evidence separate.
+- [ ] Start with a folded-cascode OTA. Reuse the extraction and review checks, but test branch currents and stacked-device headroom rather than assuming the original three sizing controls apply.
+- [ ] Add invented LDO, comparator and bandgap tasks covering load transients, regeneration and startup or temperature behavior. Keep sources, questions and reviewer evidence separate.
 - [ ] Extend the layout challenge profile with routing, isolation and parasitic demands. Compare solution success and effort under matched budgets, not graph similarity alone.
 
 **Acceptance:** demonstrate at least one family-specific failure and one valid control per family. Distinguish a new design from a new bias point. Do not claim equivalent proxy difficulty from a single solution.
