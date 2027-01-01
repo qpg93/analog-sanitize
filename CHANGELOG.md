@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **v0.16 prototype:** Add an [owner-side two-round OTA exchange](docs/OTA-EXCHANGE.md) with per-request proposals, repeated review checks, local recorded or live verification and a plan-only stop when the fixture is absent. No autonomous agent evaluation or transmission.
 - **v0.13:** Add `evidence-1` bound measurement exports with per-run identity and precision checks, `history-2` fact registries for cumulative review and case-insensitive ngspice binding checks. Retain the legacy coverage-only CSV and literal-key history formats. See [migration](docs/CONTRACTS.md).
 - **v0.12:** Freeze local formats and validate clean Git snapshots in CI. Build a deterministic, allowlisted Skill ZIP including the MIT notice. **Incompatible change:** unversioned plans, ledgers, bound reviews and limit files require [manual migration](docs/CONTRACTS.md).
 - **v0.11 tooling:** Define an owner-only pilot protocol. Reconcile planned trials, review roles and evidence receipts without publishing private identifiers. No industrial pilot has been completed.

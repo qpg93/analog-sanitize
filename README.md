@@ -16,6 +16,8 @@ The [two-stage OTA walkthrough](examples/two-stage-ota/) starts with seven MOS d
 
 [Source](examples/two-stage-ota/source/circuit.sp) → [L1](examples/two-stage-ota/levels/L1.sp) · [L2](examples/two-stage-ota/levels/L2.sp) · [L3](examples/two-stage-ota/levels/L3.md) · [L4](examples/two-stage-ota/levels/L4.md). Run `python3 tools/replay_ota.py` to replay two recorded rounds locally without a simulator. The numerical comparison checks the teaching fixture, not a production process. The [optional ngspice lab](examples/two-stage-ota/README.md#stress-the-nominal-result) shows why the nominal winner fails under heavier loading.
 
+For an interactive exercise, [run the two-round sizing exchange](docs/OTA-EXCHANGE.md). The owner reviews each candidate, validates the returned engineering proposal and checks it against recorded evidence or a fresh local simulation. The lab does not contact a model or send files.
+
 ## Try it
 
 1. Copy the entire [`skills/analog-sanitize/`](skills/analog-sanitize/) folder into a skills location supported by your agent. Keep its references and scripts together. The core workflow requires no simulator or Python packages.

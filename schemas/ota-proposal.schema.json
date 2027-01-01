@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:analog-sanitize:ota-proposal-1",
+  "title": "One external proposal for the two-round synthetic OTA exercise",
+  "type": "object", "additionalProperties": false,
+  "required": ["format", "request_id", "round", "scales", "expected_effect", "risk", "local_check"],
+  "properties": {
+    "format": {"const": "ota-proposal-1"},
+    "request_id": {"type": "string", "pattern": "^[a-f0-9]{32}$"},
+    "round": {"type": "integer", "enum": [1, 2]},
+    "scales": {
+      "type": "object", "additionalProperties": false,
+      "required": ["input_width", "tail_current", "compensation"],
+      "properties": {
+        "input_width": {"$ref": "#/$defs/scale"},
+        "tail_current": {"$ref": "#/$defs/scale"},
+        "compensation": {"$ref": "#/$defs/scale"}
+      }
+    },
+    "expected_effect": {"$ref": "#/$defs/text"},
+    "risk": {"$ref": "#/$defs/text"},
+    "local_check": {"$ref": "#/$defs/text"}
+  },
+  "$defs": {
+    "scale": {"type": "string", "pattern": "^[01]\\.[0-9]{2}$"},
+    "text": {"type": "string", "pattern": "\\S", "maxLength": 500}
+  }
+}

@@ -22,6 +22,8 @@ This example uses hand-selected [proposals](review/proposals.json), not model pr
 
 Run `python3 tools/replay_ota.py` from the repository root to replay the stored observations. The script reports **owner-side** bindings and metrics, not a handoff. To repeat the measurements on a trusted host, first inspect the example deck and then explicitly run `python3 tools/replay_ota.py --simulate`. This invokes `ngspice` on the bundled teaching fixture only, compares the original and L1 measurements, and checks the stored numbers. Tested with ngspice 44.2. No solver is run during an ordinary Skill invocation.
 
+To try one proposal at a time, follow the [owner-side exchange](../../docs/OTA-EXCHANGE.md). It produces a fresh request ID for each decision and keeps feedback separate from review records and raw measurements. Use the live mode for a legal setting that has no recorded evidence.
+
 ## Stress the nominal result
 
 After inspecting the [lab](../../tools/robust_ota.py), run from the root with ngspice:

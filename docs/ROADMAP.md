@@ -119,8 +119,8 @@ These are planning milestones, not release announcements. A checked box means th
 
 ## v0.16 · End-to-end agent workflow
 
-- [ ] Prototype a two-round OTA sizing exchange: isolated brief, engineering proposal, private validation and mapping, local verification and a new feedback candidate for review.
-- [ ] Exercise independent internal drafting and external design sessions. Test both an approved fixture and a missing fixture requiring a local characterization plan.
+- [x] [Prototype a two-round OTA sizing exchange](OTA-EXCHANGE.md): isolated brief, engineering proposal, private validation and mapping, local verification and a new feedback candidate for review. Exercise recorded evidence, live ngspice and plan-only handling of a missing fixture.
+- [ ] Exercise independent internal drafting and external design sessions with and without an approved fixture. The current lab uses a handwritten L3 description and scripted controls, not independent model decisions.
 
 **Acceptance:** reject stale, illegal or over-budget proposals before simulation. Use only baseline-relative linked updates. No private bindings, raw logs or automated transmission in feedback. Repeat privacy and utility checks and require a human decision before every disclosure. A missing bench cannot produce a feasibility verdict.
 

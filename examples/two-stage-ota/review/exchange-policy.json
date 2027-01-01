@@ -1,0 +1,17 @@
+{
+  "format": "policy-1",
+  "task": "sizing",
+  "purpose": "assistance",
+  "level": "L3",
+  "exclude": ["identity", "process", "supply", "hierarchy", "operating_point"],
+  "requires": ["function", "architecture", "topology", "controls", "dimensions", "specifications"],
+  "fields": {
+    "function": "generic",
+    "architecture": "generalize",
+    "topology": "abstract",
+    "controls": "device_roles",
+    "dimensions": "relative",
+    "specifications": "margin_only",
+    "response": "normalized"
+  }
+}

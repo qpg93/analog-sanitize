@@ -18,6 +18,10 @@ def digest(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def proposal_id(controls, proposal):
+    return digest(json.dumps([controls, proposal], sort_keys=True, allow_nan=False))
+
+
 def packet(controls, proposal, point, source, simulation_id):
     """For the owner-side teaching adapter only, after establishing the point's origin."""
     ota.bind(controls, proposal)
@@ -26,7 +30,7 @@ def packet(controls, proposal, point, source, simulation_id):
     record = {
         'format': 'evidence-1',
         'design_id': digest(ota.load('source/circuit.sp')),
-        'proposal_id': digest(json.dumps([controls, proposal], sort_keys=True, allow_nan=False)),
+        'proposal_id': proposal_id(controls, proposal),
         'fixture_id': digest(ota.load('source/testbench.sp')),
         'model_id': digest(source),  # Model cards are also part of the design digest.
         'simulations': {'nominal': simulation_id},
